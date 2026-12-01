@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  视频：按“播放器 / 小窗 / 熄屏与后台”分组，每组一张卡片，组名在卡片上方。
+  “使用内置播放器”是总开关，倍速依附于它，关闭时倍速开关不可用；控件由 VideoSettingsSection 绑定。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settings_section_video"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:layout_marginTop="0dp"
+        android:text="@string/video_settings_group_player" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SettingsItemTitle"
+                        android:text="@string/video_settings_built_in_title" />
+
+                    <TextView
+                        style="@style/SettingsItemDescription"
+                        android:text="@string/video_settings_built_in_description" />
+                </LinearLayout>
+
+                <Switch
+                    android:id="@+id/video_built_in_player_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/video_settings_built_in_title"
+                    android:minHeight="52dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View style="@style/SettingsCardDivider" />
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SettingsItemTitle"
+                        android:text="@string/video_settings_speed_title" />
+
+                    <TextView
+                        style="@style/SettingsItemDescription"
+                        android:text="@string/video_settings_speed_description" />
+                </LinearLayout>
+
+                <Switch
+                    android:id="@+id/video_speed_control_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/video_settings_speed_title"
+                    android:minHeight="52dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/video_settings_group_pip" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SettingsItemTitle"
+                        android:text="@string/video_settings_auto_pip_title" />
+
+                    <TextView
+                        style="@style/SettingsItemDescription"
+                        android:text="@string/video_settings_auto_pip_description" />
+                </LinearLayout>
+
+                <Switch
+                    android:id="@+id/video_auto_pip_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/video_settings_auto_pip_title"
+                    android:minHeight="52dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/video_settings_group_background" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SettingsItemTitle"
+                        android:text="@string/video_settings_background_title" />
+
+                    <TextView
+                        style="@style/SettingsItemDescription"
+                        android:text="@string/video_settings_background_description" />
+                </LinearLayout>
+
+                <Switch
+                    android:id="@+id/video_background_playback_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/video_settings_background_title"
+                    android:minHeight="52dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 保存失败时显示原因；为空时自动收起。 -->
+    <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+        android:id="@+id/video_settings_status"
+        style="@style/SettingsItemDescription"
+        android:layout_marginTop="8dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp" />
+</LinearLayout>

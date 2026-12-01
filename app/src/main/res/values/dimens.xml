@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="minimum_touch_target">48dp</dimen>
+    <dimen name="bottom_sheet_panel_padding">8dp</dimen>
+    <dimen name="floating_ball_more_menu_gap">8dp</dimen>
+    <!-- 弹框与设置编辑器共用单项高度；64dp 在紧凑布局下仍保留完整触控区域。 -->
+    <dimen name="more_toolbar_item_height">64dp</dimen>
+    <dimen name="more_toolbar_page_height">128dp</dimen>
+    <!-- 52dp 底栏 + 1dp 分隔线 + 168dp 更多工具面板 + 8dp 间距。 -->
+    <dimen name="floating_ball_default_bottom_margin">229dp</dimen>
+</resources>

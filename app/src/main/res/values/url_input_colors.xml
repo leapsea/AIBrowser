@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 将禁用态 alpha 固化为颜色，避免 StateListDrawable item alpha 在不同系统版本上呈现不一致。 -->
+    <color name="url_input_disabled_surface">#8FF4F5F8</color>
+    <color name="url_input_disabled_divider">#73D7D9E0</color>
+    <color name="url_input_disabled_text">#8F6F727A</color>
+</resources>

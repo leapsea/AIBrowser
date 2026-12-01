@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "labels": {
+    "general": { "bias": 0.35, "weights": { "example": 0.8, "home": 0.2 } },
+    "search": { "bias": 0.0, "weights": { "search": 1.4, "query": 1.0, "results": 0.8, "搜索": 1.4 } },
+    "shopping": { "bias": 0.0, "weights": { "shop": 1.1, "cart": 1.4, "product": 1.0, "购物": 1.4, "商品": 1.0 } },
+    "article": { "bias": 0.0, "weights": { "article": 1.1, "news": 1.0, "read": 0.6, "文章": 1.1, "新闻": 1.0 } }
+  }
+}

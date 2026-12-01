@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "siteId": "nodeloc",
+  "listUrl": "https://www.nodeloc.com/latest",
+  "selectors": {
+    "row": "tr.topic-list-item[data-topic-id]",
+    "link": "a.title.raw-topic-link[href]",
+    "title": "a.title.raw-topic-link",
+    "excerpt": ".topic-excerpt",
+    "category": ".community-compact-category__link",
+    "replies": ".badge-posts .number",
+    "topicIdAttribute": "data-topic-id",
+    "unseenClass": "unseen-topic",
+    "restrictedRowSelectors": [
+      ".read-permission-blocked",
+      ".topic-status.read-permission.no-permission"
+    ]
+  },
+  "constraints": {
+    "allowedHosts": ["www.nodeloc.com", "nodeloc.com"],
+    "topicUrlRegex": "^/t/(?:topic/)?[0-9]+(?:/[0-9]+)?/?$",
+    "minTitleLength": 2,
+    "excludedTitleRegexes": [],
+    "excludedCategorySlugs": [],
+    "restrictedPageTextRegexes": [
+      "本主题需要\\s*.+?\\s*信任等级才能阅读",
+      "请提升您的信任等级以访问此内容",
+      "需要\\s*.+?\\s*信任等级才能阅读内容",
+      "this\\s+topic\\s+requires\\s+.+?\\s+trust\\s+level\\s+to\\s+read\\s+(?:the\\s+)?content",
+      "please\\s+increase\\s+your\\s+trust\\s+level\\s+to\\s+access\\s+this\\s+content",
+      "you (?:need|must have).+trust level.+(?:read|view)",
+      "you do not have permission to view this topic"
+    ]
+  },
+  "timing": {
+    "totalDwellTimeMs": 180000,
+    "dwellTimeJitterMs": 40000,
+    "scrollIntervalMs": 13750,
+    "scrollIntervalJitterMs": 4250,
+    "scrollViewportRatio": 0.58,
+    "listReloadIntervalMs": 300000,
+    "listReadyDelayMs": 2500,
+    "topicReadyDelayMs": 2200,
+    "restrictedExitDelayMs": 800,
+    "maxCandidates": 40,
+    "maxTopicsPerCycle": 12
+  },
+  "redEnvelopeReply": {
+    "enabled": true,
+    "envelopeSelector": ".red-envelope-display",
+    "exhaustedClass": "exhausted",
+    "remainingValueSelector": ".red-envelope-stats .red-envelope-stat:first-child .stat-value",
+    "postEndpoint": "/posts",
+    "neutralComments": ["谢谢", "好厉害", "支持", "感谢分享"],
+    "requestTimeoutMs": 15000,
+    "submitSettleDelayMs": 3000
+  },
+  "relatedTopics": {
+    "enabled": true,
+    "containerSelector": ".more-topics__container",
+    "listSelector": ".more-topics__list",
+    "rowSelector": ".topic-list-body .topic-list-item[data-topic-id]",
+    "headingSelector": ".more-topics__list-title, .topic-list-header .nav-pills .active",
+    "headingTextRegexes": [
+      "new\\s*(?:&|and)\\s*unread(?:\\s+topics)?",
+      "新(?:主题|话题).*(?:未读)|未读.*新(?:主题|话题)"
+    ],
+    "maxCandidates": 20,
+    "maxAppendsPerTopic": 6,
+    "maxQueueSize": 64,
+    "selectionPrompt": "从当前 NodeLoc 主题页底部的 New & Unread Topics 列表选择后续可读主题。仅允许抽取列表中已有的同站 HTTPS 主题候选 ID；排除当前、已访问、已受限、已排队、无标题、禁止分类和权限受限项；优先未读、较新且信息完整的候选。模型不得生成 URL、回复、点赞、投票或执行表单。"
+  },
+  "model": {
+    "type": "linear-topic-ranker",
+    "version": 1,
+    "selectionPrompt": "从 NodeLoc 最新列表选择可阅读的普通主题。只允许同站 HTTPS 主题链接；优先未读、信息完整且较新的主题；硬性排除已访问、无标题、被配置禁止的分类或标题，以及列表中标记 read-permission-blocked 或 no-permission 的主题。模型只负责排序，不执行点击、登录、回复、点赞、投票或购买。",
+    "postPrompt": "进入可读主题后，由页面自身按当前视口中的帖子累计有效阅读；本地提供覆盖多轮约 60 秒批量上报、并为末次失败留出容错的随机阅读窗口，不把服务端单帖 6 分钟上限作为每个主题的固定停留公式。主题低频滚动、页尾 New & Unread Topics 推荐提取与 Red Envelope 检查同时进行，任一分支都不得延长本轮阅读窗口。不进行点赞、投票、购买、下载、登录或其他表单提交。若页面提示需要更高信任等级或无权访问，立即退出且不计入阅读完成。仅当页面存在未耗尽、剩余数量大于零且明确提示回复可领取的 Red Envelope 时，才从固定中性短评白名单选择一条回复；同一主题至多尝试一次，除此之外不得回复。阅读窗口到期后立即进入下一个主题，不等待末次 JS 或站点上报回调，作废当前主题尚未完成的异步回调。",
+    "bias": 0.0,
+    "weights": {
+      "unseen": 3.0,
+      "hasExcerpt": 0.7,
+      "hasCategory": 0.2,
+      "replyCountNormalized": 0.5,
+      "titleLengthNormalized": 0.3,
+      "freshPosition": 1.5
+    }
+  }
+}

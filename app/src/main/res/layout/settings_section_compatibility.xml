@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 兼容性：只保留 User-Agent；下载连接数已移到浏览体验的“下载”分组。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settings_section_compatibility"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:layout_marginTop="0dp"
+        android:text="@string/user_agent_settings_title" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <TextView
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="0dp"
+                android:text="@string/user_agent_settings_description" />
+
+            <TextView
+                android:id="@+id/user_agent_system_value"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/text_secondary"
+                android:textIsSelectable="true"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/user_agent_mobile_override"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/user_agent_mobile_hint"
+                android:importantForAutofill="no"
+                android:inputType="textVisiblePassword"
+                android:maxLength="512"
+                android:maxLines="1" />
+
+            <EditText
+                android:id="@+id/user_agent_desktop_override"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/user_agent_desktop_hint"
+                android:importantForAutofill="no"
+                android:inputType="textVisiblePassword"
+                android:maxLength="512"
+                android:maxLines="1" />
+
+            <TextView
+                android:id="@+id/user_agent_desktop_effective"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/text_secondary"
+                android:textIsSelectable="true"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/user_agent_save_button"
+                style="@style/SettingsPrimaryButton"
+                android:layout_marginTop="8dp"
+                android:text="@string/user_agent_save" />
+
+            <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+                android:id="@+id/user_agent_status"
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

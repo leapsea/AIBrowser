@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 隐私与数据：按“清除浏览数据 / 数据导入导出”分组；危险操作保留红色按钮与风险提示。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settings_section_privacy"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:layout_marginTop="0dp"
+        android:text="@string/browsing_data_title" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <TextView
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="0dp"
+                android:text="@string/browsing_data_description" />
+
+            <Button
+                android:id="@+id/clear_browsing_data_button"
+                style="@style/SettingsSecondaryButton"
+                android:layout_marginTop="12dp"
+                android:text="@string/browsing_data_choose_items" />
+
+            <Button
+                android:id="@+id/clear_all_browsing_data_button"
+                style="@style/SettingsDangerButton"
+                android:layout_marginTop="8dp"
+                android:text="@string/browsing_data_clear_all" />
+
+            <TextView
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="6dp"
+                android:text="@string/browsing_data_clear_all_risk"
+                android:textColor="?android:attr/colorError" />
+
+            <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+                android:id="@+id/browsing_data_status"
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/text_primary"
+                android:textIsSelectable="true" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/browser_data_transfer_title" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <TextView
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="0dp"
+                android:text="@string/browser_data_transfer_description" />
+
+            <!-- 导出与导入是对等操作，并排等宽放置。 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/export_browser_data_button"
+                    style="@style/SettingsSecondaryButton"
+                    android:layout_width="0dp"
+                    android:minHeight="48dp"
+                    android:layout_weight="1"
+                    android:text="@string/browser_data_export" />
+
+                <Button
+                    android:id="@+id/import_browser_data_button"
+                    style="@style/SettingsSecondaryButton"
+                    android:layout_width="0dp"
+                    android:minHeight="48dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/browser_data_import" />
+            </LinearLayout>
+
+            <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+                android:id="@+id/browser_data_transfer_status"
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/text_primary"
+                android:textIsSelectable="true" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

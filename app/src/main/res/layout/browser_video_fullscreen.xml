@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  网页视频全屏。网站播放器模式只有画面（web_video_surface），不叠加任何宿主控件；
+  内置网页播放器模式显示 web_video_player：网站自带控件被隐藏，由这里提供返回、标题、倍速、小窗、
+  播放 / 暂停与进度。外观与原生内置播放器一致，点击画面显隐，播放中 3 秒后自动隐藏。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/web_video_fullscreen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <FrameLayout
+        android:id="@+id/web_video_surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 整层接收点击：网站控件已隐藏，触摸只用于显隐内置控件，不再传给网页。 -->
+    <FrameLayout
+        android:id="@+id/web_video_player"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        android:focusable="false"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:id="@+id/web_video_chrome"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:id="@+id/web_video_controls"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                android:background="@drawable/bg_native_video_top_scrim"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="4dp"
+                android:paddingEnd="8dp">
+
+                <ImageButton
+                    android:id="@+id/web_video_exit"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_native_video_action"
+                    android:contentDescription="@string/web_video_exit_fullscreen"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_back"
+                    android:tint="@android:color/white" />
+
+                <TextView
+                    android:id="@+id/web_video_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="@android:color/white"
+                    android:textSize="16sp" />
+
+                <Button
+                    android:id="@+id/web_video_speed"
+                    style="@style/NativeVideoTopAction"
+                    android:background="@drawable/bg_native_video_action"
+                    android:contentDescription="@string/video_speed_title" />
+
+                <ImageButton
+                    android:id="@+id/web_video_pip"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/bg_native_video_action"
+                    android:contentDescription="@string/web_video_pip"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_picture_in_picture"
+                    android:tint="@android:color/white" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/web_video_play_pause"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_web_video_center_action"
+                android:contentDescription="@string/web_video_pause"
+                android:padding="20dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_pause"
+                android:tint="@android:color/white" />
+
+            <LinearLayout
+                android:id="@+id/web_video_bottom_bar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:background="@drawable/bg_web_video_bottom_scrim"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:id="@+id/web_video_position"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@android:color/white"
+                    android:textSize="13sp" />
+
+                <SeekBar
+                    android:id="@+id/web_video_seek"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:contentDescription="@string/web_video_seek"
+                    android:max="1000"
+                    android:progressBackgroundTint="#66FFFFFF"
+                    android:progressTint="@android:color/white"
+                    android:thumbTint="@android:color/white" />
+
+                <TextView
+                    android:id="@+id/web_video_duration"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@android:color/white"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+</FrameLayout>

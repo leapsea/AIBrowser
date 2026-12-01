@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 已选状态复用设置分类的浅色容器，大面积背景不再直接铺主色。 -->
+    <item android:state_checked="true" android:state_pressed="true">
+        <inset android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+            <shape android:shape="rectangle">
+                <solid android:color="?attr/appPrimaryContainerPressedColor" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+    <item android:state_checked="true">
+        <inset android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+            <shape android:shape="rectangle">
+                <solid android:color="?attr/appPrimaryContainerColor" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+    <item android:state_selected="true" android:state_pressed="true">
+        <inset android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+            <shape android:shape="rectangle">
+                <solid android:color="?attr/appPrimaryContainerPressedColor" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+    <item android:state_selected="true">
+        <inset android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+            <shape android:shape="rectangle">
+                <solid android:color="?attr/appPrimaryContainerColor" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+    <item android:state_pressed="true">
+        <inset android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/bottom_sheet_group_surface_pressed" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+    <item android:state_focused="true">
+        <inset android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/bottom_sheet_group_surface_focused" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/bottom_sheet_group_surface" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+</selector>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  网络请求详情：上方为可滚动的概览、请求参数与请求头，下方为固定的底部操作栏（复制详情、下载、资源操作）。
+  日志只记录 URL、请求方式与请求头；Header 由仓库脱敏后再投影。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ProgressBar
+        android:id="@+id/network_detail_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center" />
+
+    <TextView
+        android:id="@+id/network_detail_missing"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="@string/network_resource_record_unavailable"
+        android:textColor="@color/text_secondary"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/network_detail_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- 中间区域独立滚动，底部操作栏始终可见。 -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- 概览、请求参数与请求头分别放在白色卡片中，与浅灰页面底色分层。 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <LinearLayout style="@style/NetworkRequestDetailCard">
+
+                    <TextView
+                        android:id="@+id/network_detail_url"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:textColor="@color/text_primary"
+                        android:textIsSelectable="true"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/network_detail_meta"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/NetworkRequestDetailCard"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        style="@style/SettingsItemTitle"
+                        android:text="@string/network_request_query_parameters" />
+
+                    <TextView
+                        android:id="@+id/network_detail_query"
+                        style="@style/NetworkRequestDetailBlock" />
+                </LinearLayout>
+
+                <LinearLayout
+                    style="@style/NetworkRequestDetailCard"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        style="@style/SettingsItemTitle"
+                        android:text="@string/network_request_request_headers" />
+
+                    <TextView
+                        android:id="@+id/network_detail_request_headers"
+                        style="@style/NetworkRequestDetailBlock" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider" />
+
+        <!-- 底部操作栏：三个按钮等宽等高，下载从“资源操作”菜单中独立出来。 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/surface"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="10dp">
+
+            <Button
+                android:id="@+id/network_detail_copy"
+                style="@style/SettingsSecondaryButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="@string/network_request_copy_detail" />
+
+            <Button
+                android:id="@+id/network_detail_download"
+                style="@style/SettingsSecondaryButton"
+                android:layout_width="0dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/network_request_download" />
+
+            <Button
+                android:id="@+id/network_detail_more"
+                style="@style/SettingsSecondaryButton"
+                android:layout_width="0dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/network_request_actions" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

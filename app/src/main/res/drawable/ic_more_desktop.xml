@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 统一 24 viewport 与圆角端点，保持和其他更多菜单图标的视觉重量一致。 -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M4,5.5h16v11H4zM8,20h8M12,16.5V20"
+        android:strokeColor="#FF000000"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

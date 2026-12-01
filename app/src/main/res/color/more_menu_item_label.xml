@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 小字正文保持高对比深色，选中语义由浅色容器和主色图标表达。 -->
+    <item android:color="@color/text_primary" />
+</selector>

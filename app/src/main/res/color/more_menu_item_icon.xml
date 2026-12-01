@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 浅色容器上只用主色强调图标，与设置分类卡片保持一致。 -->
+    <item android:state_checked="true" android:state_pressed="true" android:color="?attr/appPrimaryPressedColor" />
+    <item android:state_checked="true" android:color="?attr/appPrimaryColor" />
+    <item android:state_selected="true" android:state_pressed="true" android:color="?attr/appPrimaryPressedColor" />
+    <item android:state_selected="true" android:color="?attr/appPrimaryColor" />
+    <item android:color="@color/text_primary" />
+</selector>

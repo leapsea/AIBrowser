@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 放大镜内含下载箭头：表示“发现并下载资源”，更多菜单与地址栏状态图标共用，颜色由使用处 tint。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="26dp"
+    android:height="26dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M10.5,4 A6.5,6.5 0,1 0,10.5 17 A6.5,6.5 0,1 0,10.5 4 M15.3,15.3 L20.5,20.5"
+        android:strokeColor="#FF1C1B1F"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M10.5,7.5 L10.5,13.2 M8.2,11 L10.5,13.3 L12.8,11"
+        android:strokeColor="#FF1C1B1F"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.6" />
+</vector>

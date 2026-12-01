@@ -1,0 +1,56 @@
+<resources>
+    <!-- Primary palette. Values are mapped once by AndroidThemePaletteCatalog. -->
+    <color name="palette_indigo_primary">#3157D5</color>
+    <!-- 自适应启动图标背景层，与默认主题主色一致。 -->
+    <color name="palette_indigo_pressed">#2747B3</color>
+    <color name="palette_indigo_container">#EAF0FF</color>
+    <color name="palette_indigo_container_pressed">#D8E3FF</color>
+    <color name="palette_orange_primary">#D96300</color>
+    <color name="palette_orange_pressed">#B85100</color>
+    <color name="palette_orange_container">#FFF0E2</color>
+    <color name="palette_orange_container_pressed">#FFE2C8</color>
+    <color name="palette_emerald_primary">#087F5B</color>
+    <color name="palette_emerald_pressed">#066849</color>
+    <color name="palette_emerald_container">#DDF6EC</color>
+    <color name="palette_emerald_container_pressed">#C9ECDE</color>
+    <color name="palette_violet_primary">#7252BE</color>
+    <color name="palette_violet_pressed">#5C409E</color>
+    <color name="palette_violet_container">#F0E9FF</color>
+    <color name="palette_violet_container_pressed">#E2D8FA</color>
+    <color name="palette_rose_primary">#C13E61</color>
+    <color name="palette_rose_pressed">#9F304E</color>
+    <color name="palette_rose_container">#FFE8EE</color>
+    <color name="palette_rose_container_pressed">#FFD5DF</color>
+    <color name="palette_teal_primary">#087E8B</color>
+    <color name="palette_teal_pressed">#056672</color>
+    <color name="palette_teal_container">#DDF4F6</color>
+    <color name="palette_teal_container_pressed">#C9E8EB</color>
+
+    <!-- Semantic colors do not change when the primary palette changes. -->
+    <color name="automation_active">#16835B</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="bottom_chrome">#F4F5F8</color>
+    <!-- Tab 分组卡片与底部工具按钮共用同一内容层，避免相同弹框外壳呈现不同通透感。 -->
+    <color name="bottom_sheet_group_surface">#99FFFFFF</color>
+    <color name="bottom_sheet_group_surface_focused">#99ECEDEF</color>
+    <color name="bottom_sheet_group_surface_pressed">#99E2E3E6</color>
+    <color name="divider">#D7D9E0</color>
+    <color name="text_primary">#1C1B1F</color>
+    <color name="text_secondary">#6F727A</color>
+    <!-- 代码预览使用固定语义色，不随用户主色改变 token 含义。 -->
+    <color name="code_keyword">#6F42C1</color>
+    <color name="code_string">#087F5B</color>
+    <color name="code_comment">#777B84</color>
+    <color name="code_number">#B85100</color>
+    <color name="code_tag">#3157D5</color>
+    <color name="code_attribute">#9A3E76</color>
+    <color name="on_primary">#FFFFFF</color>
+    <!-- 下载状态语义色：成功与失败不随主题主色变化，保证状态含义稳定。 -->
+    <color name="download_status_success">#16835B</color>
+    <color name="download_status_error">#C62828</color>
+    <color name="download_snackbar_background">#E6202124</color>
+    <color name="download_snackbar_action">#A8C7FA</color>
+    <color name="overlay_scrim">#66000000</color>
+    <!-- 自适应图标背景与地球白色外沿一致，方形遮罩的四角不出现色差。 -->
+    <color name="launcher_background">#FFFFFF</color>
+</resources>

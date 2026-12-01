@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 标签页：按“标签分组 / 实时页面数量”分组；“贴边底部弹框”已移到外观分区。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settings_section_tabs"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:layout_marginTop="0dp"
+        android:text="@string/tab_group_settings_title" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <TextView
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="0dp"
+                android:text="@string/tab_group_settings_description" />
+
+            <Button
+                android:id="@+id/restore_tab_move_warning_button"
+                style="@style/SettingsSecondaryButton"
+                android:layout_marginTop="10dp"
+                android:text="@string/tab_group_restore_move_warning" />
+
+            <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+                android:id="@+id/tab_group_settings_status"
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/webview_pool_size_title" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <TextView
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="0dp"
+                android:text="@string/webview_pool_size_description" />
+
+            <RadioGroup
+                android:id="@+id/webview_pool_size_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/webview_pool_size_3"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="@string/webview_pool_size_3" />
+
+                <RadioButton
+                    android:id="@+id/webview_pool_size_4"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="@string/webview_pool_size_4" />
+
+                <RadioButton
+                    android:id="@+id/webview_pool_size_5"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:text="@string/webview_pool_size_5" />
+            </RadioGroup>
+
+            <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+                android:id="@+id/webview_pool_size_status"
+                style="@style/SettingsItemDescription"
+                android:accessibilityLiveRegion="polite" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

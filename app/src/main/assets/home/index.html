@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="__HOME_LANGUAGE__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>__HOME_TITLE__</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --text: #182033;
+      --muted: #727b90;
+      --line: #e4e8f0;
+      --primary: __THEME_PRIMARY__;
+      --primary-pressed: __THEME_PRIMARY_PRESSED__;
+      --primary-soft: __THEME_PRIMARY_CONTAINER__;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Noto Sans SC", sans-serif;
+      padding: 0 18px;
+      /* 仅限制横向溢出；纵向空间由收藏区或自然流页面负责，不能在 body 截断阅读内容。 */
+      overflow-x: hidden;
+    }
+    /* main 的 min-height 保证绝对舞台仍占满可见视口；横向宽度只负责限制首页内容列。 */
+    main { width: min(100%, 980px); min-height: var(--home-viewport-height, 100vh); margin: 0 auto; }
+    /* 正常视口的 hero 是单屏坐标系，搜索和收藏都以同一动态基线绝对定位。 */
+    .hero { position: relative; height: var(--home-viewport-height, 100vh); }
+    .brand {
+      /* 96px 来自品牌到搜索的28px间距加68px标记高度，品牌不参与搜索居中对象。 */
+      position: absolute;
+      top: calc(var(--home-search-top, 50vh) - 96px);
+      left: 0;
+      right: 0;
+      height: 68px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 88px;
+      height: 68px;
+      color: var(--primary);
+      font-size: 42px;
+      font-weight: 850;
+      letter-spacing: -.12em;
+      transform: skew(-8deg);
+    }
+    .brand-mark span:last-child { color: #ffad00; }
+    .search-shell {
+      /* 40px 是首页紧凑触控高度；48px 搜索按钮仅是横向光学与点击边界，不增加外壳高度。 */
+      width: min(100%, 660px);
+      height: 40px;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid #bcc1ca;
+      border-radius: 22px;
+    }
+    .search-shell:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+    .search-shell input,
+    .search-shell button {
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+      font: inherit;
+    }
+    .search-shell input {
+      min-width: 0;
+      flex: 1;
+      padding: 0 6px 0 16px;
+      outline: none;
+      color: var(--text);
+      background: transparent;
+      font-size: 16px;
+      line-height: 20px;
+    }
+    .search-shell button {
+      width: 48px;
+      min-width: 48px;
+      height: 40px;
+      align-self: center;
+      margin: 0 4px 0 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: var(--primary);
+      background: transparent;
+      font-weight: 700;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .search-shell button:active { color: var(--primary-pressed); background: var(--primary-soft); }
+    .search-shell button:disabled { opacity: .45; background: transparent; }
+    /* 空引擎提示属于搜索区域，不能作为独立 sibling 参与收藏高度或居中计算。 */
+    .search-region {
+      position: absolute;
+      top: var(--home-search-top, 50vh);
+      left: 50%;
+      width: min(100%, 660px);
+      transform: translateX(-50%);
+    }
+    .search-empty { margin: 10px 0 0; color: var(--muted); text-align: center; font-size: 14px; }
+    /* 收藏舞台的 top 只表达搜索后的34px信息间距；裁剪责任仅在滚动 class 中启用。 */
+    .bookmark-section {
+      /* 绝对定位使完整卡片高度不推高 body；只有自然流分支才将纵向责任交回页面。 */
+      position: absolute;
+      top: calc(var(--home-search-top, 50vh) + 74px);
+      left: 50%;
+      width: min(100%, 660px);
+      transform: translateX(-50%);
+    }
+    /* 只有顶部安全余量耗尽时脚本才附加该 class，避免少量收藏产生无意义的嵌套滚动。 */
+    .bookmark-section--scrolling {
+      max-height: var(--bookmark-scroll-max-height, 0px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      touch-action: pan-y;
+      scroll-behavior: auto;
+      scrollbar-width: thin;
+    }
+    /* 滚动条仅在支持 WebKit 伪元素的内核缩窄，不以常驻装饰或阴影提示滚动状态。 */
+    .bookmark-section--scrolling::-webkit-scrollbar { width: 4px; }
+    .bookmark-section--scrolling::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+    .bookmark-grid {
+      /* 宽窄屏都保持五列等分；H 仍在运行时测量，不由收藏数量近似。 */
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px 8px;
+    }
+    .bookmark-card {
+      min-width: 0;
+      min-height: 92px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: var(--text);
+      font: inherit;
+      text-align: center;
+      text-decoration: none;
+      background: transparent;
+      border: 0;
+      border-radius: 12px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bookmark-card:active { transform: scale(.96); background: #f5f6f8; }
+    /* 键盘焦点使用主题主色，内部滚动恢复时不主动夺取焦点。 */
+    .bookmark-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .bookmark-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 13px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      font-size: 19px;
+      font-weight: 800;
+      overflow: hidden;
+    }
+    .bookmark-icon img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      border-radius: inherit;
+    }
+    /* 文件夹使用完整圆角矩形，内部四格直接预览子收藏。 */
+    .bookmark-icon--folder {
+      position: relative;
+      width: 46px;
+      height: 42px;
+      padding: 7px 6px 5px;
+      overflow: hidden;
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      background: var(--primary-soft);
+    }
+    .folder-preview {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .folder-preview-slot {
+      min-width: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 4px;
+      color: var(--primary);
+      background: var(--surface);
+      font-size: 8px;
+      font-weight: 800;
+    }
+    .folder-preview-slot img { width: 100%; height: 100%; object-fit: contain; }
+    .folder-preview-slot--empty { opacity: .48; background: var(--primary-soft); }
+    .bookmark-title {
+      width: 100%;
+      min-height: 18px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 500;
+    }
+    .bookmark-host { display: none; }
+    .folder-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      opacity: 0;
+      /* 半透明底色是旧 WebView 的降级层；支持背景滤镜时再叠加模糊与轻微饱和度。 */
+      background: rgba(18, 24, 38, .24);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      backdrop-filter: blur(14px) saturate(120%);
+      transition: opacity var(--folder-motion-duration, 220ms) ease-out;
+    }
+    .folder-overlay[hidden] { display: none; }
+    .folder-overlay--visible { opacity: 1; }
+    .folder-dialog {
+      position: absolute;
+      top: 66.6667%;
+      left: 50%;
+      width: min(var(--folder-dialog-width, 180px), calc(100vw - 36px));
+      max-height: min(560px, calc(66.6667vh - 36px));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: 0 18px 48px rgba(18, 24, 38, .22);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.28);
+      transform-origin: var(--folder-origin-x, 50%) var(--folder-origin-y, 50%);
+      transition:
+        transform var(--folder-motion-duration, 220ms) cubic-bezier(.2, 0, 0, 1),
+        opacity 140ms ease-out;
+    }
+    .folder-dialog--visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .folder-dialog-header {
+      position: relative;
+      min-height: 36px;
+      padding: 0 6px;
+      display: flex;
+      align-items: center;
+    }
+    .folder-dialog-title {
+      position: absolute;
+      right: 42px;
+      left: 42px;
+      min-width: 0;
+      overflow: hidden;
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .folder-dialog-action {
+      position: absolute;
+      top: 0;
+      left: 6px;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 10px;
+      color: var(--text);
+      background: transparent;
+    }
+    /* 视觉按钮适配 36px 标题栏；伪元素向四周扩展点击热区但不参与布局。 */
+    .folder-dialog-action::before { content: ""; position: absolute; inset: -6px; }
+    .folder-dialog-action:active { background: var(--primary-soft); }
+    .folder-dialog-action[hidden] { visibility: hidden; display: grid; }
+    .folder-dialog-grid {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(var(--folder-columns, 1), var(--folder-cell-width, 78px));
+      justify-content: center;
+      gap: 6px;
+      overflow-y: auto;
+    }
+    .folder-dialog-grid .bookmark-card {
+      width: var(--folder-cell-width, 78px);
+      min-height: 82px;
+      padding: 4px 2px;
+    }
+    body.folder-open { overflow: hidden; }
+    .empty {
+      padding: 18px;
+      color: var(--muted);
+      text-align: center;
+      background: transparent;
+      border: 0;
+    }
+    @media (max-width: 700px) {
+      .bookmark-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+      .bookmark-card { min-height: 88px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .folder-overlay,
+      .folder-dialog { --folder-motion-duration: 1ms; }
+    }
+    /* 低于314px时取消固定舞台，保留上下24px安全留白并交由页面滚动承载全部内容。 */
+    body.home--natural-flow { padding-top: 24px; padding-bottom: 24px; }
+    /* min-height 清零允许内容自然超过视口，避免正常舞台的单屏高度在极低屏留下不可滚动空白。 */
+    body.home--natural-flow main { min-height: 0; }
+    body.home--natural-flow .hero { height: auto; min-height: 0; }
+    body.home--natural-flow .brand { position: static; height: 68px; margin: 0 0 28px; }
+    body.home--natural-flow .search-region { position: static; width: min(100%, 660px); margin: 0 auto; transform: none; }
+    /* 自然流明确清除 max-height 与 overflow，防止旧滚动 class 形成第二层滚动容器。 */
+    body.home--natural-flow .bookmark-section {
+      position: static;
+      width: min(100%, 660px);
+      max-height: none;
+      margin: 34px auto 0;
+      overflow: visible;
+      transform: none;
+    }
+  </style>
+</head>
+<body class="home--empty">
+  <main>
+    <div class="hero">
+      <header class="brand">
+        <div class="brand-mark" aria-label="AI Browser"><span>A</span><span>I</span></div>
+      </header>
+
+      <div class="search-region">
+        <form id="search-form" class="search-shell" autocomplete="off">
+          <input id="search-input" type="search" inputmode="search" aria-label="__SEARCH_INPUT_LABEL__"
+                 placeholder="__SEARCH_INPUT_HINT__">
+          <button id="search-button" type="submit" aria-label="__SEARCH_BUTTON__"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg></button>
+        </form>
+        <p id="search-empty" class="search-empty" hidden></p>
+      </div>
+
+      <!-- hidden 是脚本尚未映射收藏数据时的安全默认，避免失败或首帧闪现空收藏容器。 -->
+      <section id="bookmark-section" class="bookmark-section" hidden>
+        <div id="bookmark-grid" class="bookmark-grid"></div>
+        <div id="bookmark-empty" class="empty" hidden>__BOOKMARKS_EMPTY__</div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 文件夹在当前首页内展开，不导航到新页面，也不丢失搜索和收藏滚动状态。 -->
+  <div id="folder-overlay" class="folder-overlay" hidden>
+    <section id="folder-dialog" class="folder-dialog" role="dialog" aria-modal="true"
+             aria-labelledby="folder-dialog-title" tabindex="-1">
+      <header class="folder-dialog-header">
+        <button id="folder-back" class="folder-dialog-action" type="button" aria-label="__FOLDER_BACK__" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div id="folder-dialog-title" class="folder-dialog-title"></div>
+      </header>
+      <div id="folder-dialog-grid" class="folder-dialog-grid"></div>
+    </section>
+  </div>
+
+  <script>
+    'use strict';
+    const searchEngines = __SEARCH_ENGINES_JSON__;
+    const bookmarks = __BOOKMARKS_JSON__;
+    const searchInput = document.getElementById('search-input');
+    // 搜索引擎与默认 ID 均由 native 统一提供，HTML 不保存跨 Profile 偏好。
+    const selectedEngineId = __SELECTED_SEARCH_ENGINE_ID_JSON__;
+    const noSearchEngines = __NO_SEARCH_ENGINES_JSON__;
+    const noDefaultSearchEngine = __NO_DEFAULT_SEARCH_ENGINE_JSON__;
+    // 空态文字通过 textContent 设置，避免 JSON 字符串引号渲染成用户可见内容。
+    const engine = searchEngines.find(item => item.id === selectedEngineId);
+    // 无默认项与空引擎列表都不能猜测首项，否则用户排序会意外改写搜索目标。
+    if (!engine) {
+      const searchEmpty = document.getElementById('search-empty');
+      // 空态在首屏展示原因，不依赖不可见的 native toast 或脚本桥接。
+      // 空列表与未设置默认项需指向不同的下一步，避免用户误以为引擎被删除。
+      searchEmpty.textContent = searchEngines.length ? noDefaultSearchEngine : noSearchEngines;
+      searchEmpty.hidden = false;
+      // 输入框仍可用：网址可以直接打开，搜索词由原生在提交时提示没有可用引擎，与地址栏表现一致。
+    }
+    document.getElementById('search-form').addEventListener('submit', event => {
+      // 首页不自行判断网址或拼搜索 URL：原文交给原生地址栏的同一套提交逻辑，两处输入行为完全一致。
+      event.preventDefault();
+      const query = searchInput.value.trim();
+      if (!query) return;
+      // 有效提交先结束 WebView 输入态，避免新页面加载后软键盘仍覆盖内容。
+      searchInput.blur();
+      // 跳转必须发生在提交回调内，原生只接受带用户手势的首页提交；输入原文只出现在本次链接中，不被保存。
+      window.location.href = `aibrowser://address-bar?q=${encodeURIComponent(query)}`;
+    });
+
+    const bookmarkSection = document.getElementById('bookmark-section');
+    const bookmarkEmpty = document.getElementById('bookmark-empty');
+    const hasBookmarks = bookmarks.length > 0;
+    // 首次渲染先显式映射两态，默认空态不会因脚本失败前的 DOM 而短暂显示空容器。
+    document.body.classList.toggle('home--empty', !hasBookmarks);
+    document.body.classList.toggle('home--bookmarks', hasBookmarks);
+    // hidden 同时从舞台测量中移除空 section，零收藏公式才能只保留搜索框的中心基线。
+    bookmarkSection.hidden = !hasBookmarks;
+    // 空收藏不显示旧文案，仅保留垂直居中的搜索框；Logo 维持在其上方。
+    bookmarkEmpty.hidden = true;
+    const grid = document.getElementById('bookmark-grid');
+    const homeRoot = document.documentElement;
+    // 空收藏也执行同一中心算法；仅以零 gridHeight 参与公式，避免维护第二套空态坐标规则。
+    const layoutEpsilon = 0.5;
+    // 半像素容差防止浏览器字体测量的小数抖动在“上移”和“内部滚动”之间反复切换。
+    let layoutFrame = 0;
+    let layoutSignature = '';
+
+    // 布局只测量已渲染的 grid 高度；不保存用户偏好，也不依赖计时器维持后台任务。
+    function layoutHome() {
+      layoutFrame = 0;
+      // visualViewport 反映 WebView 可见区域，地址栏或输入法改变高度时优先于旧 innerHeight。
+      const viewport = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const activeElement = document.activeElement;
+      const savedScrollTop = bookmarkSection.scrollTop;
+      // 314px 以下放弃绝对舞台，防止品牌、输入和收藏在极低视口相互覆盖。
+      const naturalFlow = viewport < 314;
+      // H 必须取完整 scrollHeight；clientHeight 会在 section 已滚动时反向掩盖真实溢出量。
+      const gridHeight = hasBookmarks ? grid.scrollHeight : 0;
+      const centered = (viewport - 40) / 2;
+      // 先扣除底部安全区与收藏高度，再用可用顶部余量限制搜索框上移距离。
+      const overflow = Math.max(0, centered + 40 + 34 + gridHeight + 24 - viewport);
+      const maxShift = Math.max(0, centered - 120);
+      const searchTop = centered - Math.min(overflow, maxShift);
+      const scrolling = hasBookmarks && overflow > maxShift + layoutEpsilon;
+      // 218 = 最小搜索 top120 + 搜索40 + 收藏间距34 + 底部安全区24，是 section 可用高度的上下边界。
+      const maxHeight = Math.max(0, viewport - 218);
+      // 签名覆盖视口、grid高度、自然流、搜索top、滚动态和最大高度，避免 ResizeObserver 与视口回调在同帧回环。
+      // 用户 scrollTop 不纳入签名，阅读过程中的内部滚动不能反向触发布局变量重写。
+      const signature = [viewport, gridHeight, naturalFlow, searchTop, scrolling, maxHeight].join('|');
+
+      if (signature !== layoutSignature) {
+        layoutSignature = signature;
+        // 仅这三项 CSS 变量承载几何结果，所有视觉状态仍由现有 class 和 CSS 表达。
+        homeRoot.style.setProperty('--home-viewport-height', `${viewport}px`);
+        homeRoot.style.setProperty('--home-search-top', `${searchTop}px`);
+        homeRoot.style.setProperty('--bookmark-scroll-max-height', `${maxHeight}px`);
+        document.body.classList.toggle('home--natural-flow', naturalFlow);
+        bookmarkSection.classList.toggle('bookmark-section--scrolling', !naturalFlow && scrolling);
+      }
+
+      // 仅内部滚动态恢复位置；自然流交给页面滚动，不能把旧 section 偏移带入新容器。
+      if (!naturalFlow && scrolling) {
+        const maximumScrollTop = Math.max(0, bookmarkSection.scrollHeight - bookmarkSection.clientHeight);
+        bookmarkSection.scrollTop = Math.min(savedScrollTop, maximumScrollTop);
+        // 只照顾已聚焦卡片，且先判定可见性，避免每次布局都触发滚动或抢走读者当前位置。
+        if (activeElement?.classList?.contains('bookmark-card')) {
+          const sectionBounds = bookmarkSection.getBoundingClientRect();
+          const cardBounds = activeElement.getBoundingClientRect();
+          if (cardBounds.top < sectionBounds.top || cardBounds.bottom > sectionBounds.bottom) {
+            activeElement.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' });
+          }
+        }
+      }
+    }
+
+    // rAF 合并窗口、视口和图片回调，避免同一帧内多次同步测量造成首页抖动。
+    function scheduleHomeLayout() {
+      if (!layoutFrame) layoutFrame = window.requestAnimationFrame(layoutHome);
+    }
+
+    /** 网站图标和文字回退共用一个构造路径，根网格与文件夹弹层不会出现视觉分叉。 */
+    function createBookmarkIcon(bookmark, relayoutOnLoad) {
+      const icon = document.createElement('span');
+      icon.className = 'bookmark-icon';
+      const fallbackIcon = document.createElement('span');
+      fallbackIcon.textContent = (bookmark.title.trim()[0] || '★').toUpperCase();
+      icon.appendChild(fallbackIcon);
+      if (bookmark.iconDataUrl) {
+        const image = document.createElement('img');
+        image.alt = '';
+        // 根网格图片完成时请求重测；弹层图片不参与首页纵向几何。
+        image.addEventListener('load', () => {
+          fallbackIcon.hidden = true;
+          if (relayoutOnLoad) scheduleHomeLayout();
+        }, { once: true });
+        image.addEventListener('error', () => {
+          image.remove();
+          if (relayoutOnLoad) scheduleHomeLayout();
+        }, { once: true });
+        image.src = bookmark.iconDataUrl;
+        icon.appendChild(image);
+      }
+      return icon;
+    }
+
+    // 文件夹预览最多展示四个后代收藏，空位保留稳定的 2×2 结构。
+    function folderPreviewBookmarks(folder, limit = 4) {
+      const result = [];
+      function visit(children) {
+        for (const item of children) {
+          if (result.length >= limit) return;
+          if (item.kind === 'bookmark') result.push(item);
+          else visit(item.children);
+        }
+      }
+      visit(folder.children);
+      return result;
+    }
+
+    function createFolderIcon(folder) {
+      const icon = document.createElement('span');
+      icon.className = 'bookmark-icon bookmark-icon--folder';
+      const preview = document.createElement('span');
+      preview.className = 'folder-preview';
+      const items = folderPreviewBookmarks(folder);
+      for (let index = 0; index < 4; index += 1) {
+        const bookmark = items[index];
+        const slot = document.createElement('span');
+        slot.className = `folder-preview-slot${bookmark ? '' : ' folder-preview-slot--empty'}`;
+        if (bookmark) {
+          slot.textContent = (bookmark.title.trim()[0] || '★').toUpperCase();
+          if (bookmark.iconDataUrl) {
+            const image = document.createElement('img');
+            image.alt = '';
+            image.addEventListener('load', () => { slot.textContent = ''; }, { once: true });
+            image.addEventListener('error', () => image.remove(), { once: true });
+            image.src = bookmark.iconDataUrl;
+            slot.appendChild(image);
+          }
+        }
+        preview.appendChild(slot);
+      }
+      icon.appendChild(preview);
+      return icon;
+    }
+
+    const folderOverlay = document.getElementById('folder-overlay');
+    const folderDialog = document.getElementById('folder-dialog');
+    const folderGrid = document.getElementById('folder-dialog-grid');
+    const folderTitle = document.getElementById('folder-dialog-title');
+    const folderBack = document.getElementById('folder-back');
+    const folderStack = [];
+    let folderReturnFocus = null;
+    // 格子宽度和间距与 CSS 默认值保持一致，JS 只负责根据数量产生列数和弹层宽度。
+    const folderCellWidth = 78;
+    const folderGridGap = 6;
+    const folderHorizontalPadding = 24;
+    const folderViewportMargin = 36;
+    // 单列弹层仅保留图标周围的必要留白，多列宽度仍由内容列数自然撑开。
+    const folderMinimumDialogWidth = 120;
+
+    function createBookmarkCard(item, isRootGrid) {
+      const card = document.createElement(item.kind === 'folder' ? 'button' : 'a');
+      card.className = 'bookmark-card';
+      if (item.kind === 'folder') {
+        card.type = 'button';
+        card.appendChild(createFolderIcon(item));
+        card.addEventListener('click', () => openFolder(item, card));
+      } else {
+        card.href = item.url;
+        card.appendChild(createBookmarkIcon(item, isRootGrid));
+      }
+
+      const title = document.createElement('span');
+      title.className = 'bookmark-title';
+      title.textContent = item.title;
+
+      const host = document.createElement('span');
+      host.className = 'bookmark-host';
+      if (item.kind === 'bookmark') {
+        try { host.textContent = new URL(item.url).hostname; }
+        catch (_) { host.textContent = item.url; }
+      }
+
+      card.append(title, host);
+      return card;
+    }
+
+    function renderOpenFolder() {
+      const folder = folderStack[folderStack.length - 1];
+      folderTitle.textContent = folder.title;
+      folderBack.hidden = folderStack.length < 2;
+      folderGrid.replaceChildren(...folder.children.map(item => createBookmarkCard(item, false)));
+      applyFolderGridGeometry(folder.children.length);
+    }
+
+    /**
+     * 列数 ceil(sqrt(n)) 使 2/3/4/5 项分别得到 2、2、2、3 列，剩余项按 DOM 顺序落到下一行左侧。
+     * 可视宽度不足时才限制列数，保证分屏和小窗不会压缩单个触控格。
+     */
+    function folderColumnCount(itemCount) {
+      const squareColumns = Math.ceil(Math.sqrt(Math.max(1, itemCount)));
+      const viewportWidth = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+      const usableGridWidth = Math.max(folderCellWidth, viewportWidth - folderViewportMargin - folderHorizontalPadding);
+      const availableColumns = Math.max(1, Math.floor((usableGridWidth + folderGridGap) / (folderCellWidth + folderGridGap)));
+      return Math.min(squareColumns, availableColumns);
+    }
+
+    function applyFolderGridGeometry(itemCount) {
+      const columns = folderColumnCount(itemCount);
+      const contentWidth = columns * folderCellWidth + (columns - 1) * folderGridGap + folderHorizontalPadding;
+      folderDialog.style.setProperty('--folder-columns', columns);
+      folderDialog.style.setProperty('--folder-dialog-width', `${Math.max(folderMinimumDialogWidth, contentWidth)}px`);
+    }
+
+    function openFolder(folder, trigger) {
+      const openingFromClosedState = folderOverlay.hidden;
+      const triggerBounds = trigger.getBoundingClientRect();
+      if (openingFromClosedState) {
+        folderReturnFocus = trigger;
+        folderStack.length = 0;
+      }
+      folderStack.push(folder);
+      folderDialog.classList.remove('folder-dialog--visible');
+      renderOpenFolder();
+      folderOverlay.hidden = false;
+      document.body.classList.add('folder-open');
+      // 先取最终几何，再把缩放原点投影到触发卡片中心，避免围绕弹层左上角旋转。
+      // offsetWidth/offsetHeight 不包含当前 scale，可反推最终面板的未变换左上角。
+      const dialogLeft = folderDialog.offsetLeft - folderDialog.offsetWidth / 2;
+      const dialogTop = folderDialog.offsetTop - folderDialog.offsetHeight / 2;
+      folderDialog.style.setProperty(
+        '--folder-origin-x',
+        `${triggerBounds.left + triggerBounds.width / 2 - dialogLeft}px`,
+      );
+      folderDialog.style.setProperty(
+        '--folder-origin-y',
+        `${triggerBounds.top + triggerBounds.height / 2 - dialogTop}px`,
+      );
+      // 同步读取用于提交 scale(.28) 首帧，否则 WebView 可能把起点和终点合并而看不到动画。
+      folderDialog.getBoundingClientRect();
+      folderOverlay.classList.add('folder-overlay--visible');
+      folderDialog.classList.add('folder-dialog--visible');
+      (folderGrid.querySelector('.bookmark-card') || folderDialog).focus();
+    }
+
+    function closeFolder() {
+      folderOverlay.classList.remove('folder-overlay--visible');
+      folderDialog.classList.remove('folder-dialog--visible');
+      folderOverlay.hidden = true;
+      document.body.classList.remove('folder-open');
+      folderStack.length = 0;
+      folderReturnFocus?.focus();
+      folderReturnFocus = null;
+    }
+
+    folderBack.addEventListener('click', () => {
+      if (folderStack.length > 1) {
+        folderStack.pop();
+        renderOpenFolder();
+      }
+    });
+    folderOverlay.addEventListener('click', event => {
+      if (event.target === folderOverlay) closeFolder();
+    });
+    document.addEventListener('keydown', event => {
+      if (folderOverlay.hidden) return;
+      if (event.key === 'Escape') {
+        closeFolder();
+        return;
+      }
+      // 无关闭按钮时仍将键盘焦点限定在弹层内，遥控器与键盘不会意外落到遮罩后的首页。
+      if (event.key === 'Tab') {
+        const targets = [...folderDialog.querySelectorAll('a[href], button:not([hidden])')];
+        if (!targets.length) {
+          event.preventDefault();
+          folderDialog.focus();
+          return;
+        }
+        const first = targets[0];
+        const last = targets[targets.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    for (const item of bookmarks) {
+      grid.appendChild(createBookmarkCard(item, true));
+    }
+    // 首次卡片插入完成后才计算 H；观察器只监听网格，不会被 section 自身滚动反复触发。
+    // 页面销毁会同时销毁观察器与监听器；首页不跨文档复用实例，因此无需额外维护解绑状态。
+    if (window.ResizeObserver) new ResizeObserver(scheduleHomeLayout).observe(grid);
+    // 不支持 ResizeObserver 的旧内核仍有首次 rAF 和视口 resize，可完成初始布局及旋转后的基本适配。
+    window.addEventListener('resize', () => {
+      scheduleHomeLayout();
+      if (!folderOverlay.hidden) applyFolderGridGeometry(folderStack[folderStack.length - 1].children.length);
+    });
+    // visualViewport 独立监听覆盖软键盘与浏览器可见区域变化，window resize 并非所有内核都会触发。
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', scheduleHomeLayout);
+    scheduleHomeLayout();
+  </script>
+</body>
+</html>

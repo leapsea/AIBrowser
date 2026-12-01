@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "org.leapsea.basic-adblock",
+  "version": 1,
+  "minEngineVersion": 1,
+  "displayName": "Built-in basic ad blocker",
+  "capabilities": ["network_filter", "cosmetic_filter"],
+  "allowedHosts": ["*"],
+  "priority": 100,
+  "resources": [
+    {
+      "id": "network",
+      "type": "network_rules",
+      "path": "plugins/basic_adblock/network_rules_v1.json",
+      "sha256": "53afed98fc50e76cbc170a5c89c508996e4bb8444ed1122d637f3737dfca40aa"
+    },
+    {
+      "id": "cosmetic",
+      "type": "cosmetic_rules",
+      "path": "plugins/basic_adblock/cosmetic_rules_v1.json",
+      "sha256": "672e6f4711840857cddd3336f24a1cf1a15f3b04e6f6201c4c6c74f2f5b02090"
+    }
+  ]
+}

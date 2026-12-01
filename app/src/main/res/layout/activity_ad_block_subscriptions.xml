@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 订阅源管理：顶部说明与“全部更新”，下方为订阅列表；添加入口位于标题栏右侧。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp">
+
+    <TextView
+        style="@style/SettingsItemDescription"
+        android:layout_marginTop="10dp"
+        android:text="@string/ad_block_subscriptions_description" />
+
+    <TextView
+        android:id="@+id/ad_block_subscriptions_filtering_off"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="@string/ad_block_subscription_filtering_off"
+        android:textColor="?android:attr/colorError"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/ad_block_subscriptions_update_all"
+        style="@style/SettingsSecondaryButton"
+        android:layout_marginTop="10dp"
+        android:text="@string/ad_block_subscription_update_all" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/ad_block_subscriptions_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@color/divider"
+            android:dividerHeight="1dp"
+            android:paddingBottom="12dp" />
+
+        <TextView
+            android:id="@+id/ad_block_subscriptions_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="32dp"
+            android:text="@string/ad_block_subscriptions_empty"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp" />
+    </FrameLayout>
+</LinearLayout>

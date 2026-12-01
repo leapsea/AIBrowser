@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:focusableInTouchMode="true"
+    android:orientation="vertical">
+
+    <requestFocus />
+
+    <!-- 顶部搜索与类型筛选位于白色表面，与浅灰内容区分层，和子页面标题栏连成一体。 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:gravity="center_vertical"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp">
+
+            <EditText
+                android:id="@+id/network_requests_search"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_url_input"
+                android:drawableStart="@drawable/ic_search"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/text_secondary"
+                android:hint="@string/network_requests_search_hint"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:maxLines="1"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp">
+
+                <Button android:id="@+id/network_filter_all" style="@style/NetworkRequestFilterButton" android:text="@string/network_filter_all" />
+                <Button android:id="@+id/network_filter_document" style="@style/NetworkRequestFilterButton" android:text="@string/network_filter_document" />
+                <Button android:id="@+id/network_filter_script" style="@style/NetworkRequestFilterButton" android:text="@string/network_filter_script" />
+                <Button android:id="@+id/network_filter_style" style="@style/NetworkRequestFilterButton" android:text="@string/network_filter_style" />
+                <Button android:id="@+id/network_filter_image" style="@style/NetworkRequestFilterButton" android:text="@string/network_filter_image" />
+                <Button android:id="@+id/network_filter_xhr" style="@style/NetworkRequestFilterButton" android:text="@string/network_filter_xhr" />
+                <Button android:id="@+id/network_filter_audio" style="@style/NetworkRequestFilterButton" android:text="@string/network_filter_audio" />
+                <Button android:id="@+id/network_filter_video" style="@style/NetworkRequestFilterButton" android:text="@string/network_filter_video" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/network_requests_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="8dp"
+            android:paddingStart="12dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="12dp" />
+
+        <TextView
+            android:id="@+id/network_requests_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="32dp"
+            android:text="@string/network_requests_empty"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp" />
+    </FrameLayout>
+
+</LinearLayout>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 已启用：主题浅色容器；与可添加项保持同一几何规格。 -->
+    <item android:state_checked="true" android:state_pressed="true">
+        <inset android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+            <shape android:shape="rectangle">
+                <solid android:color="?attr/appPrimaryContainerPressedColor" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+    <item android:state_checked="true">
+        <inset android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+            <shape android:shape="rectangle">
+                <solid android:color="?attr/appPrimaryContainerColor" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+
+    <!-- 可添加：改用可见的中性浅灰容器，避免半透明白色在设置卡片上消失。 -->
+    <item android:state_pressed="true">
+        <inset android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/bottom_sheet_group_surface_pressed" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+    <item android:state_focused="true">
+        <inset android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/bottom_sheet_group_surface_focused" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:insetLeft="4dp" android:insetTop="4dp" android:insetRight="4dp" android:insetBottom="4dp">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/bottom_chrome" />
+                <corners android:radius="8dp" />
+            </shape>
+        </inset>
+    </item>
+</selector>

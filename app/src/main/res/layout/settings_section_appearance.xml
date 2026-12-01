@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  外观：按“语言 / 主色 / 界面”分组。“贴边底部弹框”属于界面外观，从标签页分区移到这里，
+  控件 ID 不变，仍由 AppearanceSettingsSection 绑定。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settings_section_appearance"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:layout_marginTop="0dp"
+        android:text="@string/language_settings_title" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout
+            android:id="@+id/language_settings_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_toolbar_action_state"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:id="@+id/language_settings_value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:maxLines="2"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron_right"
+                android:tint="@color/text_secondary" />
+        </LinearLayout>
+
+        <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+            android:id="@+id/language_settings_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:textColor="?android:attr/colorError"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/theme_settings_title" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <TextView
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="0dp"
+                android:text="@string/theme_settings_description" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/theme_palette_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:paddingTop="4dp" />
+            </HorizontalScrollView>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/settings_group_interface" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <TextView
+                style="@style/SettingsItemTitle"
+                android:text="@string/more_toolbar_settings_title" />
+
+            <TextView
+                style="@style/SettingsItemDescription"
+                android:text="@string/more_toolbar_settings_description" />
+
+            <com.leapsea.aibrowser.ui.moremenu.MoreToolbarEditorView
+                android:id="@+id/more_toolbar_editor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" />
+
+            <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+                android:id="@+id/more_toolbar_settings_status"
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <View style="@style/SettingsCardDivider" />
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SettingsItemTitle"
+                        android:text="@string/bottom_sheet_edge_to_edge_title" />
+
+                    <TextView
+                        style="@style/SettingsItemDescription"
+                        android:text="@string/bottom_sheet_edge_to_edge_description" />
+                </LinearLayout>
+
+                <Switch
+                    android:id="@+id/bottom_sheet_edge_to_edge_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_marginStart="12dp"
+                    android:minHeight="52dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/bottom_sheet_edge_to_edge_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/bottom_sheet_edge_to_edge_save_failed"
+                android:textColor="?android:attr/colorError"
+                android:textSize="14sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- JSON 中通过资源名动态解析，Release 资源收缩时必须显式保留。 -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@string/bookmark_list_title,@string/bookmark_current_action,@string/download_management_title,@string/scan_action,@string/browser_share,@string/new_tab,@string/close_current_tab,@string/search_engine_short,@string/browser_settings,@string/desktop_mode_switch,@string/network_requests_title,@string/resource_sniff_title,@string/browser_translate_menu,@drawable/ic_more_bookmark,@drawable/ic_more_bookmark_add,@drawable/ic_download,@drawable/ic_more_scan,@drawable/ic_more_share,@drawable/ic_more_add,@drawable/ic_more_close,@drawable/ic_more_search,@drawable/ic_more_settings,@drawable/ic_more_desktop,@drawable/ic_more_network,@drawable/ic_resource_sniff,@drawable/ic_globe" />

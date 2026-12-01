@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="settings_menu_appearance" type="id" />
+    <item name="settings_menu_browsing" type="id" />
+    <item name="settings_menu_translation" type="id" />
+    <item name="settings_menu_compatibility" type="id" />
+    <item name="settings_menu_tabs" type="id" />
+    <item name="settings_menu_bookmarks" type="id" />
+    <item name="settings_menu_video" type="id" />
+    <item name="settings_menu_privacy" type="id" />
+    <item name="settings_menu_diagnostics" type="id" />
+    <item name="more_bookmarks_button" type="id" />
+    <item name="more_current_bookmark_button" type="id" />
+    <item name="more_downloads_button" type="id" />
+    <item name="more_scan_button" type="id" />
+    <item name="more_share_button" type="id" />
+    <item name="more_new_tab_button" type="id" />
+    <item name="more_close_tab_button" type="id" />
+    <item name="more_search_engines_button" type="id" />
+    <item name="more_settings_button" type="id" />
+    <item name="more_desktop_mode_toggle" type="id" />
+    <item name="more_network_requests_button" type="id" />
+    <item name="more_resource_sniff_button" type="id" />
+    <item name="more_translation_toggle" type="id" />
+</resources>

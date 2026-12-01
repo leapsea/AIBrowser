@@ -1,0 +1,640 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/browser_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:ignore="MergeRootFrame">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/address_bar_container"
+            android:layout_width="match_parent"
+            android:layout_height="56dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingStart="6dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="8dp">
+
+                <EditText
+                    android:id="@+id/url_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_url_input"
+                    android:ellipsize="end"
+                    android:gravity="center_vertical|start"
+                    android:hint="@string/browser_url_hint"
+                    android:imeOptions="actionGo"
+                    android:importantForAutofill="no"
+                    android:includeFontPadding="false"
+                    android:inputType="textUri"
+                    android:maxLines="1"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:textColor="@color/url_input_text"
+                    android:textColorHint="@color/url_input_hint"
+                    android:textSize="16sp" />
+
+                <!-- 仅内置首页且未在输入时显示：地址栏呈现为“首页”标签，点按后才切换为输入框。 -->
+                <LinearLayout
+                    android:id="@+id/address_bar_home_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="40dp"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:contentDescription="@string/address_bar_home_label_description"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_search"
+                        android:tint="@color/text_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:ellipsize="end"
+                        android:importantForAccessibility="no"
+                        android:maxLines="1"
+                        android:text="@string/internal_home_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="18sp" />
+                </LinearLayout>
+
+                <!-- 媒体权限与资源嗅探状态紧邻地址栏动作；仅当前 Tab 处于对应状态时占用空间。 -->
+                <LinearLayout
+                    android:id="@+id/web_media_indicator_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="40dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <!-- 资源嗅探只在当前 Tab 开启时显示；可点击回到该 Tab 的嗅探页。 -->
+                    <ImageView
+                        android:id="@+id/web_sniff_indicator"
+                        android:layout_width="32dp"
+                        android:layout_height="match_parent"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/resource_sniff_indicator_description"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_resource_sniff"
+                        android:tint="?attr/appPrimaryColor"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/web_camera_indicator"
+                        android:layout_width="32dp"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/web_media_camera_active"
+                        android:focusable="false"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_camera"
+                        android:tint="?attr/appPrimaryColor"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/web_microphone_indicator"
+                        android:layout_width="32dp"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/web_media_microphone_active"
+                        android:focusable="false"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_microphone"
+                        android:tint="?attr/appPrimaryColor"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- 首页标签模式下占用前往按钮的槽位，进入输入后让回前往/搜索按钮。 -->
+                <com.leapsea.aibrowser.ui.CenteredIconImageButton
+                    android:id="@+id/address_bar_scan_button"
+                    android:layout_width="40dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end|center_vertical"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/scan_action"
+                    android:paddingStart="7dp"
+                    android:paddingTop="9dp"
+                    android:paddingEnd="7dp"
+                    android:paddingBottom="9dp"
+                    android:src="@drawable/ic_more_scan"
+                    android:tint="@color/text_primary"
+                    android:visibility="gone" />
+
+                <com.leapsea.aibrowser.ui.CenteredIconImageButton
+                    android:id="@+id/go_button"
+                    android:layout_width="40dp"
+                    android:layout_height="match_parent"
+                    android:layout_gravity="end|center_vertical"
+                    android:background="@drawable/bg_url_input_action_container"
+                    android:contentDescription="@string/browser_go"
+                    android:paddingStart="4dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="4dp"
+                    android:paddingBottom="10dp"
+                    android:src="@drawable/ic_forward"
+                    android:tint="@color/text_primary" />
+            </FrameLayout>
+
+            <!-- 地址栏固定高度，底部进度仅叠加绘制，不能参与纵向页面测量。 -->
+            <ProgressBar
+                android:id="@+id/page_progress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:layout_gravity="bottom"
+                android:clickable="false"
+                android:focusable="false"
+                android:importantForAccessibility="no"
+                android:indeterminate="false"
+                android:max="100"
+                android:progressDrawable="@drawable/progress_page"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/page_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- 下拉刷新只接收网页未消费的顶部下拉（见 BackgroundPlayableWebView），从不主动拦截网页手势。 -->
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                android:id="@+id/page_refresh"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <FrameLayout
+                    android:id="@+id/tab_host"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+            <!-- 点击链接后新页面尚未渲染时盖住旧页面，避免用户误以为点击无效；可点击以吞掉对旧页面的触摸。 -->
+            <View
+                android:id="@+id/page_pending_navigation_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/surface"
+                android:clickable="true"
+                android:focusable="false"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <!-- 来源页的视频在独立小窗中播放时覆盖网页区域，其他标签不受影响；点击回到全屏播放。 -->
+            <LinearLayout
+                android:id="@+id/web_video_pip_placeholder"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/surface"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="32dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_picture_in_picture"
+                    android:tint="@color/text_secondary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/web_video_pip_placeholder_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:text="@string/web_video_pip_placeholder_description"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <com.leapsea.aibrowser.ui.bottomsheet.BottomSheetOverlay
+                android:id="@+id/tab_list_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:elevation="16dp">
+
+                <com.leapsea.aibrowser.ui.bottomsheet.BottomSheetPanel
+                    android:id="@+id/tab_list_panel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:focusable="false"
+                    android:paddingBottom="12dp">
+
+                    <!--
+                      高度为 wrap_content 并带权重：内容少时随内容自适应；超出面板可用高度时，
+                      LinearLayout 只从带权重的列表上扣减超出部分，下方“新建分组”按钮始终完整显示，
+                      无需在代码中计算高度。
+                    -->
+                    <ScrollView
+                        android:id="@+id/tab_list_scroll"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fadeScrollbars="true"
+                        android:fillViewport="true"
+                        android:overScrollMode="ifContentScrolls"
+                        android:scrollbarStyle="outsideOverlay"
+                        android:scrollbars="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/tab_list_container"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                    </ScrollView>
+
+                    <LinearLayout
+                        android:id="@+id/tab_list_new_group_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginHorizontal="2dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="0dp"
+                        android:background="@drawable/bg_tab_new_group"
+                        android:clickable="true"
+                        android:contentDescription="@string/tab_group_new"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="@null"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_add"
+                            android:tint="?attr/appPrimaryColor" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:importantForAccessibility="no"
+                            android:text="@string/tab_group_new"
+                            android:textColor="?attr/appPrimaryColor"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </com.leapsea.aibrowser.ui.bottomsheet.BottomSheetPanel>
+            </com.leapsea.aibrowser.ui.bottomsheet.BottomSheetOverlay>
+
+            <!-- 底栏发起的弹框共享 page_container 宿主，底部基线始终位于浏览器底栏上方。 -->
+            <com.leapsea.aibrowser.ui.bottomsheet.BottomSheetOverlay
+                android:id="@+id/more_menu_overlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:elevation="18dp">
+
+                <com.leapsea.aibrowser.ui.bottomsheet.BottomSheetPanel
+                    android:id="@+id/more_menu_panel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:paddingBottom="8dp">
+
+                    <com.leapsea.aibrowser.ui.moremenu.PagedHorizontalScrollView
+                        android:id="@+id/more_menu_pages"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/more_toolbar_page_height"
+                        android:fillViewport="true"
+                        android:overScrollMode="never"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/more_menu_page_container"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:orientation="horizontal" />
+                    </com.leapsea.aibrowser.ui.moremenu.PagedHorizontalScrollView>
+
+                    <!-- 页脚默认隐藏；工具页超过一页后由 Activity 按实际页数生成指示器。 -->
+                    <FrameLayout
+                        android:id="@+id/more_menu_page_footer"
+                        android:layout_width="match_parent"
+                        android:layout_height="24dp"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:id="@+id/more_menu_page_indicators"
+                            android:layout_width="wrap_content"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal" />
+
+                    </FrameLayout>
+                </com.leapsea.aibrowser.ui.bottomsheet.BottomSheetPanel>
+            </com.leapsea.aibrowser.ui.bottomsheet.BottomSheetOverlay>
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/bottom_chrome"
+            android:orientation="vertical">
+
+            <HorizontalScrollView
+                android:id="@+id/search_engine_tabs"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:clipToPadding="false"
+                android:fillViewport="false"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/search_engine_tabs_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="8dp" />
+            </HorizontalScrollView>
+
+            <View
+                android:id="@+id/toolbar_top_divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider" />
+
+            <LinearLayout
+                style="?android:attr/buttonBarStyle"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="4dp">
+
+                <ImageButton
+                    android:id="@+id/back_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_toolbar_action_container"
+                    android:contentDescription="@string/browser_back"
+                    android:minWidth="0dp"
+                    android:padding="15dp"
+                    android:src="@drawable/ic_back"
+                    android:tint="@color/text_primary" />
+
+                <ImageButton
+                    android:id="@+id/forward_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_toolbar_action_container"
+                    android:contentDescription="@string/browser_forward"
+                    android:minWidth="0dp"
+                    android:padding="15dp"
+                    android:src="@drawable/ic_forward"
+                    android:tint="@color/text_primary" />
+
+                <ImageButton
+                    android:id="@+id/home_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_toolbar_action_container"
+                    android:contentDescription="@string/browser_home"
+                    android:minWidth="0dp"
+                    android:padding="14dp"
+                    android:src="@drawable/ic_home"
+                    android:tint="@color/text_primary" />
+
+                <Button
+                    android:id="@+id/tabs_button"
+                    style="?android:attr/buttonBarButtonStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_toolbar_tab_count_container"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:minWidth="0dp"
+                    android:padding="0dp"
+                    android:text="@string/tab_count_one"
+                    android:textColor="@color/toolbar_tab_count_text"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <ImageButton
+                    android:id="@+id/more_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_toolbar_action_container"
+                    android:contentDescription="@string/more_menu_open"
+                    android:minWidth="0dp"
+                    android:padding="15dp"
+                    android:src="@drawable/ic_more"
+                    android:tint="@color/text_primary" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/floating_ball"
+        android:visibility="gone"
+        android:layout_width="58dp"
+        android:layout_height="58dp"
+        android:layout_gravity="end|bottom"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="@dimen/floating_ball_default_bottom_margin"
+        android:background="@drawable/bg_floating_ball"
+        android:contentDescription="@string/automation_start"
+        android:elevation="8dp"
+        android:gravity="center"
+        android:text="@string/floating_ball_idle"
+        android:textColor="@color/on_primary"
+        android:textStyle="bold" />
+
+    <com.leapsea.aibrowser.ui.bottomsheet.BottomSheetOverlay
+        android:id="@+id/automation_menu_overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:elevation="16dp">
+
+        <com.leapsea.aibrowser.ui.bottomsheet.BottomSheetPanel
+            android:id="@+id/automation_menu_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:clickable="true"
+            android:focusable="false"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/automation_menu_title"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:id="@+id/automation_menu_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text="@string/automation_menu_status_idle"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:id="@+id/automation_menu_reading_row"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:importantForAccessibility="yes"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/automation_menu_reading_prefix"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="no"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:text="@string/automation_menu_reading_prefix"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/automation_menu_reading_title"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="end"
+                        android:importantForAccessibility="no"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:minWidth="0dp"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/automation_menu_reading_suffix"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:importantForAccessibility="no"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <Switch
+                android:id="@+id/automation_rule_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:paddingHorizontal="8dp"
+                android:text="@string/automation_rule_switch_placeholder"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <Switch
+                android:id="@+id/automation_menu_red_envelope_reply_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:maxLines="2"
+                android:minHeight="52dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:singleLine="false"
+                android:text="@string/automation_red_envelope_reply_switch"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <Switch
+                android:id="@+id/automation_menu_check_in_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="52dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="@string/automation_check_in_switch"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <com.leapsea.aibrowser.ui.automation.AutomationMenuActionButton
+                android:id="@+id/automation_menu_queue_button"
+                style="@style/AutomationMenuActionButton"
+                android:text="@string/automation_queue_action_placeholder"
+                app:automationMenuIcon="@drawable/ic_queue"
+                android:visibility="gone" />
+
+            <Switch
+                android:id="@+id/automation_menu_pip_keep_screen_on_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:gravity="center_vertical"
+                android:maxLines="2"
+                android:minHeight="52dp"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:text="@string/pip_keep_screen_on_title"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp" />
+
+            <com.leapsea.aibrowser.ui.automation.AutomationMenuActionButton
+                android:id="@+id/automation_menu_mini_window_button"
+                style="@style/AutomationMenuActionButton"
+                android:text="@string/automation_mini_window_action"
+                app:automationMenuIcon="@drawable/ic_picture_in_picture"
+                android:visibility="gone" />
+        </com.leapsea.aibrowser.ui.bottomsheet.BottomSheetPanel>
+    </com.leapsea.aibrowser.ui.bottomsheet.BottomSheetOverlay>
+
+</FrameLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 状态面固定居中，避免五等分的触控槽位被视觉背景误解为整格按钮。 -->
+    <item
+        android:width="44dp"
+        android:height="44dp"
+        android:gravity="center"
+        android:drawable="@drawable/bg_toolbar_action_state" />
+</layer-list>

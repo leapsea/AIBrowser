@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 渐变从 40dp 操作槽的左边界开始，前 10dp 由透明过渡到 90% 不透明。 -->
+    <item
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <corners
+                android:radius="11dp"
+                android:topLeftRadius="0dp"
+                android:bottomLeftRadius="0dp" />
+            <gradient
+                android:angle="0"
+                android:startColor="#00FFFFFF"
+                android:centerColor="#E6FFFFFF"
+                android:endColor="#E6FFFFFF"
+                android:centerX="0.25" />
+        </shape>
+    </item>
+
+    <!-- 按压与聚焦反馈仍覆盖整个按钮，不改变图标的绘制层。 -->
+    <item
+        android:width="40dp"
+        android:height="40dp"
+        android:gravity="center"
+        android:drawable="@drawable/bg_toolbar_action_state" />
+</layer-list>

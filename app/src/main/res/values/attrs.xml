@@ -1,0 +1,17 @@
+<resources>
+    <attr name="appPrimaryColor" format="color" />
+    <attr name="appPrimaryPressedColor" format="color" />
+    <attr name="appPrimaryContainerColor" format="color" />
+    <attr name="appPrimaryContainerPressedColor" format="color" />
+
+    <declare-styleable name="MoreMenuButton">
+        <attr name="android:text" />
+        <attr name="moreMenuIcon" format="reference" />
+        <attr name="moreMenuCheckable" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="AutomationMenuActionButton">
+        <attr name="android:text" />
+        <attr name="automationMenuIcon" format="reference" />
+    </declare-styleable>
+</resources>

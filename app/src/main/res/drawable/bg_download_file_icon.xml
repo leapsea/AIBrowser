@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 文件类别图标底座使用主题容器色，切换主题色时与按钮、角标保持一致。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/appPrimaryContainerColor" />
+    <corners android:radius="12dp" />
+</shape>

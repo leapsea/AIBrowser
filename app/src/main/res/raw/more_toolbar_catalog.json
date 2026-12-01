@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "columns": 5,
+  "tools": [
+    { "id": "bookmarks", "viewIdResource": "more_bookmarks_button", "labelResource": "bookmark_list_title", "iconResource": "ic_more_bookmark", "kind": "action", "enabledByDefault": true },
+    { "id": "current_bookmark", "viewIdResource": "more_current_bookmark_button", "labelResource": "bookmark_current_action", "iconResource": "ic_more_bookmark_add", "kind": "action", "enabledByDefault": true },
+    { "id": "downloads", "viewIdResource": "more_downloads_button", "labelResource": "download_management_title", "iconResource": "ic_download", "kind": "action", "enabledByDefault": true },
+    { "id": "translation", "viewIdResource": "more_translation_toggle", "labelResource": "browser_translate_menu", "iconResource": "ic_globe", "kind": "toggle", "enabledByDefault": true },
+    { "id": "share", "viewIdResource": "more_share_button", "labelResource": "browser_share", "iconResource": "ic_more_share", "kind": "action", "enabledByDefault": true },
+    { "id": "new_tab", "viewIdResource": "more_new_tab_button", "labelResource": "new_tab", "iconResource": "ic_more_add", "kind": "action", "enabledByDefault": true },
+    { "id": "close_tab", "viewIdResource": "more_close_tab_button", "labelResource": "close_current_tab", "iconResource": "ic_more_close", "kind": "action", "enabledByDefault": true },
+    { "id": "search_engines", "viewIdResource": "more_search_engines_button", "labelResource": "search_engine_short", "iconResource": "ic_more_search", "kind": "action", "enabledByDefault": true },
+    { "id": "settings", "viewIdResource": "more_settings_button", "labelResource": "browser_settings", "iconResource": "ic_more_settings", "kind": "action", "enabledByDefault": true, "required": true },
+    { "id": "desktop_mode", "viewIdResource": "more_desktop_mode_toggle", "labelResource": "desktop_mode_switch", "iconResource": "ic_more_desktop", "kind": "toggle", "enabledByDefault": true },
+    { "id": "network_requests", "viewIdResource": "more_network_requests_button", "labelResource": "network_requests_title", "iconResource": "ic_more_network", "kind": "action", "enabledByDefault": true },
+    { "id": "resource_sniff", "viewIdResource": "more_resource_sniff_button", "labelResource": "resource_sniff_title", "iconResource": "ic_resource_sniff", "kind": "action", "enabledByDefault": true },
+    { "id": "scan", "viewIdResource": "more_scan_button", "labelResource": "scan_action", "iconResource": "ic_more_scan", "kind": "action", "enabledByDefault": true }
+  ]
+}

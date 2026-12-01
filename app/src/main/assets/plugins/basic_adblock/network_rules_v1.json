@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    { "id": "doubleclick", "action": "block", "requestHostSuffix": "doubleclick.net" },
+    { "id": "google-syndication", "action": "block", "requestHostSuffix": "googlesyndication.com" },
+    { "id": "google-ad-services", "action": "block", "requestHostSuffix": "googleadservices.com" },
+    { "id": "microsoft-adnxs", "action": "block", "requestHostSuffix": "adnxs.com" },
+    { "id": "amazon-ad-system", "action": "block", "requestHostSuffix": "amazon-adsystem.com" },
+    { "id": "taboola", "action": "block", "requestHostSuffix": "taboola.com" },
+    { "id": "outbrain", "action": "block", "requestHostSuffix": "outbrain.com" }
+  ]
+}

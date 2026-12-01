@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- BrowserActivity and SettingsActivity are intentionally hosted in :web. Attach tests to
+         that process so platform Instrumentation can safely access their in-process view tree. -->
+    <instrumentation
+        android:name="androidx.test.runner.AndroidJUnitRunner"
+        android:targetPackage="com.leapsea.aibrowser"
+        android:targetProcesses="com.leapsea.aibrowser:web"
+        tools:replace="android:targetProcesses" />
+</manifest>

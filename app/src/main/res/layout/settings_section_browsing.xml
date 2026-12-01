@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  浏览体验：按“首页 / 网页字号 / 搜索 / 广告屏蔽 / 下载”分组，每组一张卡片，组名放在卡片上方。
+  页内输入与“保存”保持原样，不改为弹框编辑；所有控件 ID 与 BrowsingSettingsSection 的绑定保持不变。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settings_section_browsing"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:layout_marginTop="0dp"
+        android:text="@string/home_page_settings_title" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <!-- 单选按钮 48dp 触控高度内自带约 12dp 上空白，顶部内边距相应减少，使卡片上下留白一致。 -->
+        <LinearLayout
+            style="@style/SettingsCardItem"
+            android:paddingTop="4dp">
+
+            <RadioGroup
+                android:id="@+id/home_page_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/home_page_bookmarks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/home_page_bookmarks" />
+
+                <RadioButton
+                    android:id="@+id/home_page_custom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/home_page_custom" />
+            </RadioGroup>
+
+            <EditText
+                android:id="@+id/home_page_custom_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/home_page_custom_hint"
+                android:importantForAutofill="no"
+                android:inputType="textUri"
+                android:maxLines="1" />
+
+            <Button
+                android:id="@+id/home_page_save_button"
+                style="@style/SettingsPrimaryButton"
+                android:layout_marginTop="8dp"
+                android:text="@string/home_page_save" />
+
+            <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+                android:id="@+id/home_page_status"
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/web_text_zoom_title" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/SettingsItemDescription"
+                    android:layout_width="0dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_weight="1"
+                    android:text="@string/web_text_zoom_description" />
+
+                <TextView
+                    android:id="@+id/web_text_zoom_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:gravity="end"
+                    android:maxLines="1"
+                    android:minWidth="56dp"
+                    android:textColor="?attr/appPrimaryColor"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <SeekBar
+                android:id="@+id/web_text_zoom_seek_bar"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="4dp"
+                android:max="24"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/web_text_zoom_minimum"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/web_text_zoom_maximum"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/web_text_zoom_reset_button"
+                style="@style/SettingsSecondaryButton"
+                android:layout_marginTop="8dp"
+                android:text="@string/web_text_zoom_reset" />
+
+            <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+                android:id="@+id/web_text_zoom_status"
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/settings_group_search" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <Button
+            android:id="@+id/search_engine_management_button"
+            style="@style/SettingsNavigationRow"
+            android:text="@string/search_engine_settings_open" />
+
+        <View style="@style/SettingsCardDivider" />
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SettingsItemTitle"
+                        android:text="@string/search_result_direct_links_title" />
+
+                    <TextView
+                        style="@style/SettingsItemDescription"
+                        android:text="@string/search_result_direct_links_description" />
+                </LinearLayout>
+
+                <Switch
+                    android:id="@+id/search_result_direct_links_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/search_result_direct_links_title"
+                    android:minHeight="52dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/search_result_direct_links_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:accessibilityLiveRegion="polite"
+                android:text="@string/search_result_direct_links_save_failed"
+                android:textColor="?android:attr/colorError"
+                android:textSize="14sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/ad_block_settings_title" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <!-- 与其他开关条目一致：标题与当前状态在左，开关在右。 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minWidth="0dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/SettingsItemTitle"
+                        android:text="@string/ad_block_settings_enable" />
+
+                    <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+                        android:id="@+id/ad_block_settings_status"
+                        style="@style/SettingsItemDescription" />
+                </LinearLayout>
+
+                <Switch
+                    android:id="@+id/ad_block_enabled_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/ad_block_settings_enable"
+                    android:minHeight="52dp" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="8dp"
+                android:text="@string/ad_block_settings_description" />
+        </LinearLayout>
+
+        <View style="@style/SettingsCardDivider" />
+
+        <Button
+            android:id="@+id/ad_block_subscriptions_button"
+            style="@style/SettingsNavigationRow"
+            android:text="@string/ad_block_subscriptions_open" />
+
+        <View style="@style/SettingsCardDivider" />
+
+        <Button
+            android:id="@+id/ad_block_rules_button"
+            style="@style/SettingsNavigationRow"
+            android:text="@string/ad_block_rules_open" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/settings_group_downloads" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <TextView
+                style="@style/SettingsItemTitle"
+                android:text="@string/download_settings_title" />
+
+            <TextView
+                style="@style/SettingsItemDescription"
+                android:text="@string/download_settings_description" />
+
+            <EditText
+                android:id="@+id/download_parallel_connections"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/download_settings_connections_hint"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="1"
+                android:maxLines="1" />
+
+            <Button
+                android:id="@+id/download_settings_save_button"
+                style="@style/SettingsPrimaryButton"
+                android:layout_marginTop="8dp"
+                android:text="@string/download_settings_save" />
+
+            <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+                android:id="@+id/download_settings_status"
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

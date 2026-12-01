@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- 活动摘要：运行/排队数量与合计速度，仅在存在活动任务时出现。 -->
+    <LinearLayout
+        android:id="@+id/download_active_summary_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="2dp"
+        android:background="@drawable/bg_download_summary"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="10dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_download"
+            android:tint="?attr/appPrimaryColor" />
+
+        <TextView
+            android:id="@+id/download_active_summary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:accessibilityLiveRegion="polite"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="?attr/appPrimaryColor"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/download_active_speed"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:maxLines="1"
+            android:textColor="?attr/appPrimaryColor"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <!-- 空状态：图标、分类说明与可选的新建入口，取代单行灰字。 -->
+        <LinearLayout
+            android:id="@+id/download_empty_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="32dp">
+
+            <FrameLayout
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/bg_download_file_icon">
+
+                <ImageView
+                    android:id="@+id/download_empty_icon"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_download"
+                    android:tint="?attr/appPrimaryColor" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/download_empty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="@string/download_empty"
+                android:textColor="@color/text_primary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/download_empty_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <!-- 尺寸与外观完全沿用全局主按钮样式（铺满容器宽度），不在此处覆盖宽度与内边距。 -->
+            <Button
+                android:id="@+id/download_empty_action"
+                style="@style/SettingsPrimaryButton"
+                android:layout_marginTop="20dp"
+                android:text="@string/download_nav_new"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- 底部只保留与顶部对称的留白；提示条出现时由代码临时加高，避免常驻空白。 -->
+        <ListView
+            android:id="@+id/download_task_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:contentDescription="@string/download_task_list"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="8dp"
+            android:paddingStart="12dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="12dp" />
+
+        <!-- 页内提示条：创建、完成、失败与删除结果，附带一个就地动作（打开/重试/返回网页）。 -->
+        <LinearLayout
+            android:id="@+id/download_snackbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_margin="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:background="@drawable/bg_download_snackbar"
+            android:elevation="6dp"
+            android:gravity="center_vertical"
+            android:minHeight="52dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="4dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/download_snackbar_message"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="middle"
+                android:maxLines="2"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:textColor="@color/on_primary"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/download_snackbar_action"
+                style="@style/AppTextActionButton"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginStart="8dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/download_snackbar_action"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@color/surface"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
+        <com.leapsea.aibrowser.ui.moremenu.MoreMenuButton
+            android:id="@+id/download_nav_new" style="@style/MoreMenuButton"
+            android:text="@string/download_nav_new" app:moreMenuIcon="@drawable/ic_add" />
+        <com.leapsea.aibrowser.ui.moremenu.MoreMenuButton
+            android:id="@+id/download_nav_active" style="@style/MoreMenuButton"
+            android:text="@string/download_filter_active" app:moreMenuIcon="@drawable/ic_download" />
+        <com.leapsea.aibrowser.ui.moremenu.MoreMenuButton
+            android:id="@+id/download_nav_completed" style="@style/MoreMenuButton"
+            android:text="@string/download_filter_completed" app:moreMenuIcon="@drawable/ic_check" />
+        <com.leapsea.aibrowser.ui.moremenu.MoreMenuButton
+            android:id="@+id/download_nav_failed" style="@style/MoreMenuButton"
+            android:text="@string/download_filter_failed" app:moreMenuIcon="@drawable/ic_warning" />
+        <com.leapsea.aibrowser.ui.moremenu.MoreMenuButton
+            android:id="@+id/download_nav_more" style="@style/MoreMenuButton"
+            android:text="@string/download_nav_more" app:moreMenuIcon="@drawable/ic_more" />
+    </LinearLayout>
+</LinearLayout>

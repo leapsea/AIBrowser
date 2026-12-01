@@ -1,0 +1,20 @@
+.gradle/
+.kotlin/
+.idea/
+local.properties
+**/build/
+*.iml
+*.jks
+*.keystore
+*.p12
+/local-release/
+/dist/
+captures/
+.DS_Store
+
+# 本地 Gradle 用户目录与工具临时目录：只属于构建机器，不进入版本库。
+/.gradle_home/
+/.tmp_home/
+/.android/
+/.artifacts/
+*.hprof

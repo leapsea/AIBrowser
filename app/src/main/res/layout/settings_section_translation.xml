@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  网页翻译：语言、当前网页所需模型、模型下载、已下载 / 下载中 / 等待下载各自一组，组名在卡片上方。
+  每组模型合并在同一张卡片内，行之间用缩进分割线分隔；模型行由代码按状态填充。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settings_section_translation"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:layout_marginTop="0dp"
+        android:text="@string/translation_settings_language_group" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <!-- 网页语言：只读展示，翻译时自动识别，说明文案已表达该含义，不再额外加标签。 -->
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <TextView
+                style="@style/SettingsItemTitle"
+                android:text="@string/translation_settings_source_title" />
+
+            <TextView
+                android:id="@+id/translation_source_language_value"
+                style="@style/SettingsItemDescription"
+                android:maxLines="1"
+                android:text="@string/translation_settings_source_pending" />
+        </LinearLayout>
+
+        <View style="@style/SettingsCardDivider" />
+
+        <!-- 目标语言：整行可点，右侧箭头进入选择。 -->
+        <LinearLayout
+            android:id="@+id/translation_target_language_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_toolbar_action_state"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="56dp"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/SettingsItemTitle"
+                    android:text="@string/translation_settings_target_title" />
+
+                <TextView
+                    android:id="@+id/translation_target_language_value"
+                    style="@style/SettingsItemDescription"
+                    android:maxLines="1" />
+            </LinearLayout>
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="8dp"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_chevron_right"
+                android:tint="@color/text_secondary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 当前网页所需模型整组（标题 + 卡片）由代码按是否缺模型切换可见性。 -->
+    <LinearLayout
+        android:id="@+id/translation_required_models_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            style="@style/SettingsGroupHeader"
+            android:text="@string/translation_model_required_title" />
+
+        <LinearLayout style="@style/SettingsCard">
+
+            <TextView
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="0dp"
+                android:maxLines="2"
+                android:paddingStart="16dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="16dp"
+                android:text="@string/translation_model_required_description" />
+
+            <LinearLayout
+                android:id="@+id/translation_required_models_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/translation_model_download_settings" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <!-- 与其他开关条目一致：标题与说明在左，开关在右。 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/SettingsItemTitle"
+                    android:layout_weight="1"
+                    android:text="@string/translation_settings_wifi_only" />
+
+                <Switch
+                    android:id="@+id/translation_model_wifi_only_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:contentDescription="@string/translation_settings_wifi_only"
+                    android:minHeight="30dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 模型列表的汇总状态（数量、总占用或失败原因），位于各模型分组之上。 -->
+    <TextView
+        android:id="@+id/translation_model_status"
+        style="@style/SettingsItemDescription"
+        android:layout_marginTop="20dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:text="@string/translation_model_status_checking" />
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:layout_marginTop="8dp"
+        android:text="@string/translation_model_group_downloaded" />
+
+    <LinearLayout
+        android:id="@+id/translation_model_downloaded_container"
+        style="@style/SettingsCard" />
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/translation_model_group_downloading" />
+
+    <LinearLayout
+        android:id="@+id/translation_model_downloading_container"
+        style="@style/SettingsCard" />
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:text="@string/translation_model_group_waiting" />
+
+    <LinearLayout
+        android:id="@+id/translation_model_waiting_container"
+        style="@style/SettingsCard" />
+
+    <TextView
+        style="@style/SettingsItemDescription"
+        android:layout_marginTop="12dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:text="@string/translation_settings_model_notice" />
+
+    <TextView
+        style="@style/SettingsItemDescription"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:text="@string/browser_translation_attribution" />
+</LinearLayout>

@@ -1,0 +1,322 @@
+{
+  "groups": {
+    "automation": {
+      "description": "自动浏览、签到、任务状态与保活服务",
+      "unitPatterns": [
+        "com.leapsea.aibrowser.automation.*",
+        "com.leapsea.aibrowser.data.autobrowse.*",
+        "com.leapsea.aibrowser.data.automation.*",
+        "com.leapsea.aibrowser.data.checkin.*",
+        "com.leapsea.aibrowser.data.taskstatus.*",
+        "com.leapsea.aibrowser.domain.autobrowse.*",
+        "com.leapsea.aibrowser.domain.automation.*",
+        "com.leapsea.aibrowser.domain.checkin.*",
+        "com.leapsea.aibrowser.domain.taskstatus.*",
+        "com.leapsea.aibrowser.service.Automation*",
+        "com.leapsea.aibrowser.ui.automation.*",
+        "com.leapsea.aibrowser.ui.AutomationMenuSheetLayoutTest",
+        "com.leapsea.aibrowser.ui.AutomationReadingStatusContractTest",
+        "com.leapsea.aibrowser.ui.RedEnvelopeReplySwitchContractTest",
+        "com.leapsea.aibrowser.ui.checkin.*"
+      ],
+      "instrumentationClasses": [],
+      "sourcePrefixes": [
+        "app/src/main/java/com/leapsea/aibrowser/automation/",
+        "app/src/main/java/com/leapsea/aibrowser/data/autobrowse/",
+        "app/src/main/java/com/leapsea/aibrowser/data/automation/",
+        "app/src/main/java/com/leapsea/aibrowser/data/checkin/",
+        "app/src/main/java/com/leapsea/aibrowser/data/taskstatus/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/autobrowse/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/automation/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/checkin/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/taskstatus/",
+        "app/src/main/java/com/leapsea/aibrowser/service/AutomationKeepAliveService.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/automation/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/AutoBrowseMessageText.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/RuleManagementActivity.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/checkin/",
+        "app/src/main/assets/automation/"
+      ]
+    },
+    "widget": {
+      "description": "PiP 小窗、桌面组件与小窗设置",
+      "unitPatterns": [
+        "com.leapsea.aibrowser.domain.miniwindow.*",
+        "com.leapsea.aibrowser.ui.miniwindow.*",
+        "com.leapsea.aibrowser.ui.widget.*",
+        "com.leapsea.aibrowser.ui.AutomationWidgetColdStartContractTest",
+        "com.leapsea.aibrowser.ui.CompactAutomationSurfaceLayoutTest",
+        "com.leapsea.aibrowser.ui.PipKeepScreenOnMenuContractTest"
+      ],
+      "instrumentationClasses": [
+        "com.leapsea.aibrowser.ui.miniwindow.AutomationMiniWindowActivityInstrumentationTest"
+      ],
+      "sourcePrefixes": [
+        "app/src/main/java/com/leapsea/aibrowser/data/miniwindow/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/miniwindow/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/miniwindow/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/widget/",
+        "app/src/main/res/layout/activity_automation_mini_window.xml",
+        "app/src/main/res/layout/widget_automation_",
+        "app/src/main/res/xml/automation_widget_info.xml"
+      ]
+    },
+    "downloads": {
+      "description": "下载策略、持久化任务、WorkManager 与下载界面",
+      "unitPatterns": [
+        "com.leapsea.aibrowser.data.download.*",
+        "com.leapsea.aibrowser.domain.download.*",
+        "com.leapsea.aibrowser.download.*",
+        "com.leapsea.aibrowser.ui.downloads.*"
+      ],
+      "instrumentationClasses": [
+        "com.leapsea.aibrowser.data.download.tasks.SQLiteDownloadTaskRepositoryInstrumentationTest"
+      ],
+      "sourcePrefixes": [
+        "app/src/main/java/com/leapsea/aibrowser/data/download/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/download/",
+        "app/src/main/java/com/leapsea/aibrowser/download/",
+        "app/src/main/java/com/leapsea/aibrowser/provider/DownloadTaskProvider.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/downloads/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/DownloadManagementActivity.kt"
+      ]
+    },
+    "bookmarks": {
+      "description": "收藏树、Chrome 导入导出与收藏管理界面",
+      "unitPatterns": [
+        "com.leapsea.aibrowser.data.bookmarks.*",
+        "com.leapsea.aibrowser.domain.bookmarks.*",
+        "com.leapsea.aibrowser.ui.bookmarks.*"
+      ],
+      "instrumentationClasses": [
+        "com.leapsea.aibrowser.data.bookmarks.SQLiteBookmarkRepositoryInstrumentationTest"
+      ],
+      "sourcePrefixes": [
+        "app/src/main/java/com/leapsea/aibrowser/data/bookmarks/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/bookmarks/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/bookmarks/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/BookmarkManagementActivity.kt"
+      ]
+    },
+    "navigation": {
+      "description": "首页、地址栏、搜索引擎、外部跳转与 Tab",
+      "unitPatterns": [
+        "com.leapsea.aibrowser.data.home.*",
+        "com.leapsea.aibrowser.data.search.*",
+        "com.leapsea.aibrowser.data.tabs.*",
+        "com.leapsea.aibrowser.domain.navigation.*",
+        "com.leapsea.aibrowser.domain.search.*",
+        "com.leapsea.aibrowser.domain.tabs.*",
+        "com.leapsea.aibrowser.ui.tabs.*",
+        "com.leapsea.aibrowser.ui.BrowserActivityAddressSearchContractTest",
+        "com.leapsea.aibrowser.ui.BrowserRegistrationContractTest",
+        "com.leapsea.aibrowser.ui.Search*",
+        "com.leapsea.aibrowser.ui.SpaTabMetadataContractTest",
+        "com.leapsea.aibrowser.ui.Tab*",
+        "com.leapsea.aibrowser.domain.scan.*",
+        "com.leapsea.aibrowser.ui.scan.*"
+      ],
+      "instrumentationClasses": [
+        "com.leapsea.aibrowser.data.search.SQLiteSearchEngineRepositoryInstrumentationTest",
+        "com.leapsea.aibrowser.data.tabs.SQLiteBrowserTabRepositoryInstrumentationTest",
+        "com.leapsea.aibrowser.ui.BrowserActivityInstrumentationTest",
+        "com.leapsea.aibrowser.ui.ExternalNavigationIntentPolicyInstrumentationTest",
+        "com.leapsea.aibrowser.ui.HomePageLayoutAbInstrumentationTest"
+      ],
+      "sourcePrefixes": [
+        "app/src/main/java/com/leapsea/aibrowser/data/home/",
+        "app/src/main/java/com/leapsea/aibrowser/data/search/",
+        "app/src/main/java/com/leapsea/aibrowser/data/tabs/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/home/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/navigation/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/search/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/tabs/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/browser/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/search/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/tabs/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/BrowserActivity.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/SearchEngineManagementActivity.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/ExternalNavigationIntentPolicy.kt",
+        "app/src/main/assets/home/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/scan/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/scan/"
+      ]
+    },
+    "web-content": {
+      "description": "广告过滤、网络请求、资源嗅探、翻译、文件上传与 User-Agent",
+      "unitPatterns": [
+        "com.leapsea.aibrowser.data.adblock.*",
+        "com.leapsea.aibrowser.data.networkrequests.*",
+        "com.leapsea.aibrowser.data.translation.*",
+        "com.leapsea.aibrowser.data.useragent.*",
+        "com.leapsea.aibrowser.domain.adblock.*",
+        "com.leapsea.aibrowser.domain.networkrequests.*",
+        "com.leapsea.aibrowser.domain.translation.*",
+        "com.leapsea.aibrowser.domain.upload.*",
+        "com.leapsea.aibrowser.domain.useragent.*",
+        "com.leapsea.aibrowser.domain.webmedia.*",
+        "com.leapsea.aibrowser.ui.networkrequests.*",
+        "com.leapsea.aibrowser.ui.translation.*",
+        "com.leapsea.aibrowser.ui.BrowserTranslationLayoutContractTest",
+        "com.leapsea.aibrowser.ui.MlKitProcessInitializationContractTest",
+        "com.leapsea.aibrowser.ui.TranslationArchitectureContractTest",
+        "com.leapsea.aibrowser.ui.WebUploadFileChooserContractTest",
+        "com.leapsea.aibrowser.ui.WebMediaPermissionContractTest",
+        "com.leapsea.aibrowser.data.network.Public*",
+        "com.leapsea.aibrowser.ui.adblock.*",
+        "com.leapsea.aibrowser.data.resourcesniff.*",
+        "com.leapsea.aibrowser.domain.resourcesniff.*",
+        "com.leapsea.aibrowser.ui.resourcesniff.*",
+        "com.leapsea.aibrowser.domain.video.*",
+        "com.leapsea.aibrowser.ui.video.*"
+      ],
+      "instrumentationClasses": [],
+      "sourcePrefixes": [
+        "app/src/main/java/com/leapsea/aibrowser/data/adblock/",
+        "app/src/main/java/com/leapsea/aibrowser/data/networkrequests/",
+        "app/src/main/java/com/leapsea/aibrowser/data/translation/",
+        "app/src/main/java/com/leapsea/aibrowser/data/useragent/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/adblock/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/networkrequests/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/translation/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/upload/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/useragent/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/webmedia/",
+        "app/src/main/java/com/leapsea/aibrowser/service/TranslationProcessService.kt",
+        "app/src/main/aidl/com/leapsea/aibrowser/translation/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/networkrequests/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/translation/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/NetworkRequestActivity.kt",
+        "app/src/main/assets/plugins/basic_adblock/",
+        "app/src/main/java/com/leapsea/aibrowser/data/network/PublicAddressDns.kt",
+        "app/src/main/java/com/leapsea/aibrowser/data/network/PublicAddressPolicy.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/adblock/",
+        "app/src/main/java/com/leapsea/aibrowser/data/resourcesniff/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/resourcesniff/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/resourcesniff/",
+        "app/src/main/java/com/leapsea/aibrowser/data/video/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/video/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/video/"
+      ]
+    },
+    "platform": {
+      "description": "日志、浏览数据、模型、网络状态、插件、语言与主题",
+      "unitPatterns": [
+        "com.leapsea.aibrowser.core.*",
+        "com.leapsea.aibrowser.data.backup.*",
+        "com.leapsea.aibrowser.data.browsingdata.*",
+        "com.leapsea.aibrowser.data.localization.*",
+        "com.leapsea.aibrowser.data.model.*",
+        "com.leapsea.aibrowser.data.network.*",
+        "com.leapsea.aibrowser.data.plugin.*",
+        "com.leapsea.aibrowser.data.subscription.*",
+        "com.leapsea.aibrowser.data.theme.*",
+        "com.leapsea.aibrowser.domain.browsingdata.*",
+        "com.leapsea.aibrowser.domain.backup.*",
+        "com.leapsea.aibrowser.domain.localization.*",
+        "com.leapsea.aibrowser.domain.model.*",
+        "com.leapsea.aibrowser.domain.network.*",
+        "com.leapsea.aibrowser.domain.plugin.*",
+        "com.leapsea.aibrowser.domain.theme.*",
+        "com.leapsea.aibrowser.ui.ThemeSurfaceConsistencyTest",
+        "com.leapsea.aibrowser.ui.base.*"
+      ],
+      "instrumentationClasses": [
+        "com.leapsea.aibrowser.ui.SettingsBrowsingDataInstrumentationTest",
+        "com.leapsea.aibrowser.data.backup.SQLiteBrowserCoreBackupRepositoryInstrumentationTest"
+      ],
+      "sourcePrefixes": [
+        "app/src/main/java/com/leapsea/aibrowser/core/",
+        "app/src/main/java/com/leapsea/aibrowser/AIBrowserApplication.kt",
+        "app/src/main/java/com/leapsea/aibrowser/MlKitCheck.kt",
+        "app/src/main/java/com/leapsea/aibrowser/data/backup/",
+        "app/src/main/java/com/leapsea/aibrowser/data/browsingdata/",
+        "app/src/main/java/com/leapsea/aibrowser/data/localization/",
+        "app/src/main/java/com/leapsea/aibrowser/data/model/",
+        "app/src/main/java/com/leapsea/aibrowser/data/network/",
+        "app/src/main/java/com/leapsea/aibrowser/data/plugin/",
+        "app/src/main/java/com/leapsea/aibrowser/data/subscription/",
+        "app/src/main/java/com/leapsea/aibrowser/data/theme/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/browsingdata/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/backup/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/localization/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/model/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/network/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/plugin/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/theme/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/base/",
+        "app/src/main/assets/models/",
+        "app/src/main/assets/plugins/"
+      ]
+    },
+    "ui-shell": {
+      "description": "浏览器主界面、底部弹框、更多工具与设置导航",
+      "unitPatterns": [
+        "com.leapsea.aibrowser.domain.bottomsheet.*",
+        "com.leapsea.aibrowser.domain.moretoolbar.*",
+        "com.leapsea.aibrowser.domain.webdisplay.*",
+        "com.leapsea.aibrowser.ui.*"
+      ],
+      "instrumentationClasses": [
+        "com.leapsea.aibrowser.ui.BrowserActivityInstrumentationTest",
+        "com.leapsea.aibrowser.ui.ExternalNavigationIntentPolicyInstrumentationTest",
+        "com.leapsea.aibrowser.ui.HomePageLayoutAbInstrumentationTest",
+        "com.leapsea.aibrowser.ui.SettingsBrowsingDataInstrumentationTest",
+        "com.leapsea.aibrowser.ui.browser.WebVideoPresentationInstrumentationTest"
+      ],
+      "sourcePrefixes": [
+        "app/src/main/java/com/leapsea/aibrowser/data/bottomsheet/",
+        "app/src/main/java/com/leapsea/aibrowser/data/moretoolbar/",
+        "app/src/main/java/com/leapsea/aibrowser/data/webdisplay/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/bottomsheet/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/moretoolbar/",
+        "app/src/main/java/com/leapsea/aibrowser/domain/webdisplay/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/browser/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/ChromeTransparencyPolicy.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/FloatingBallPlacementPolicy.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/FloatingBallTouchListener.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/SettingsActivity.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/SettingsSection.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/settings/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/CenteredIconImageButton.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/SystemBarInsets.kt",
+        "app/src/main/java/com/leapsea/aibrowser/ui/theme/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/bottomsheet/",
+        "app/src/main/java/com/leapsea/aibrowser/ui/moremenu/",
+        "app/src/main/res/raw/more_toolbar_"
+      ]
+    },
+    "resources": {
+      "description": "公共 XML、字符串、图标与资源契约",
+      "unitPatterns": [
+        "com.leapsea.aibrowser.l10n.*",
+        "com.leapsea.aibrowser.ui.*",
+        "com.leapsea.aibrowser.data.home.HomePageDocumentTest"
+      ],
+      "instrumentationClasses": [],
+      "sourcePrefixes": [
+        "app/src/main/res/"
+      ]
+    }
+  },
+  "fullTestPrefixes": [
+    ".github/workflows/",
+    "app/build.gradle.kts",
+    "app/proguard-rules.pro",
+    "app/src/main/AndroidManifest.xml",
+    "app/src/main/java/com/leapsea/aibrowser/AppGraph.kt",
+    "build.gradle.kts",
+    "gradle/",
+    "gradle.properties",
+    "gradlew",
+    "gradlew.bat",
+    "scripts/build-release.sh",
+    "settings.gradle.kts"
+  ],
+  "ignoredPrefixes": [
+    ".idea/",
+    "README.md",
+    "docs/",
+    "scripts/"
+  ]
+}

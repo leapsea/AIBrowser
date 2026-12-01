@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <!-- 实际颜色由 Activity 按当前页统一着色，这里只定义稳定圆形。 -->
+    <solid android:color="@android:color/white" />
+</shape>

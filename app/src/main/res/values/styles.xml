@@ -1,0 +1,279 @@
+<resources>
+    <style name="Theme.AIBrowser" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:colorAccent">@color/palette_indigo_primary</item>
+        <item name="android:colorControlActivated">@color/palette_indigo_primary</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="appPrimaryColor">@color/palette_indigo_primary</item>
+        <item name="appPrimaryPressedColor">@color/palette_indigo_pressed</item>
+        <item name="appPrimaryContainerColor">@color/palette_indigo_container</item>
+        <item name="appPrimaryContainerPressedColor">@color/palette_indigo_container_pressed</item>
+        <!-- 全应用按钮统一为扁平色块：未指定 style、只设置背景的 Button 也不带 Material 默认的悬浮阴影。 -->
+        <item name="android:buttonStyle">@style/AppFlatButton</item>
+    </style>
+
+    <!-- Material 按钮默认带 2dp 阴影与按压抬升动画，与应用的扁平色块背景冲突，这里统一关闭。 -->
+    <style name="AppFlatButton" parent="android:style/Widget.Material.Button">
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+
+    <!-- 内置播放器：黑底沉浸式，系统栏由页面在播放时隐藏。 -->
+    <style name="Theme.AIBrowser.Video" parent="Theme.AIBrowser">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- 内置播放器（原生与网页）顶部文字动作（倍速），白字无底色，与图标按钮同高。 -->
+    <style name="NativeVideoTopAction" parent="AppFlatButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:minWidth">56dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+
+    <style name="Theme.AIBrowser.Indigo" parent="Theme.AIBrowser" />
+
+    <style name="Theme.AIBrowser.Orange" parent="Theme.AIBrowser">
+        <item name="android:colorAccent">@color/palette_orange_primary</item>
+        <item name="android:colorControlActivated">@color/palette_orange_primary</item>
+        <item name="appPrimaryColor">@color/palette_orange_primary</item>
+        <item name="appPrimaryPressedColor">@color/palette_orange_pressed</item>
+        <item name="appPrimaryContainerColor">@color/palette_orange_container</item>
+        <item name="appPrimaryContainerPressedColor">@color/palette_orange_container_pressed</item>
+    </style>
+
+    <style name="Theme.AIBrowser.Emerald" parent="Theme.AIBrowser">
+        <item name="android:colorAccent">@color/palette_emerald_primary</item>
+        <item name="android:colorControlActivated">@color/palette_emerald_primary</item>
+        <item name="appPrimaryColor">@color/palette_emerald_primary</item>
+        <item name="appPrimaryPressedColor">@color/palette_emerald_pressed</item>
+        <item name="appPrimaryContainerColor">@color/palette_emerald_container</item>
+        <item name="appPrimaryContainerPressedColor">@color/palette_emerald_container_pressed</item>
+    </style>
+
+    <style name="Theme.AIBrowser.Violet" parent="Theme.AIBrowser">
+        <item name="android:colorAccent">@color/palette_violet_primary</item>
+        <item name="android:colorControlActivated">@color/palette_violet_primary</item>
+        <item name="appPrimaryColor">@color/palette_violet_primary</item>
+        <item name="appPrimaryPressedColor">@color/palette_violet_pressed</item>
+        <item name="appPrimaryContainerColor">@color/palette_violet_container</item>
+        <item name="appPrimaryContainerPressedColor">@color/palette_violet_container_pressed</item>
+    </style>
+
+    <style name="Theme.AIBrowser.Rose" parent="Theme.AIBrowser">
+        <item name="android:colorAccent">@color/palette_rose_primary</item>
+        <item name="android:colorControlActivated">@color/palette_rose_primary</item>
+        <item name="appPrimaryColor">@color/palette_rose_primary</item>
+        <item name="appPrimaryPressedColor">@color/palette_rose_pressed</item>
+        <item name="appPrimaryContainerColor">@color/palette_rose_container</item>
+        <item name="appPrimaryContainerPressedColor">@color/palette_rose_container_pressed</item>
+    </style>
+
+    <style name="Theme.AIBrowser.Teal" parent="Theme.AIBrowser">
+        <item name="android:colorAccent">@color/palette_teal_primary</item>
+        <item name="android:colorControlActivated">@color/palette_teal_primary</item>
+        <item name="appPrimaryColor">@color/palette_teal_primary</item>
+        <item name="appPrimaryPressedColor">@color/palette_teal_pressed</item>
+        <item name="appPrimaryContainerColor">@color/palette_teal_container</item>
+        <item name="appPrimaryContainerPressedColor">@color/palette_teal_container_pressed</item>
+    </style>
+
+    <style name="MoreMenuButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingHorizontal">4dp</item>
+        <item name="android:paddingVertical">4dp</item>
+        <item name="android:background">@drawable/bg_more_menu_button</item>
+    </style>
+
+    <!-- 桌面模式使用真实 checked 状态，与普通工具项共享尺寸和圆角反馈。 -->
+    <style name="MoreMenuToggleButton" parent="MoreMenuButton">
+        <item name="android:text">@string/desktop_mode_switch</item>
+        <item name="moreMenuCheckable">true</item>
+    </style>
+
+    <!-- 文字操作保留透明常态，但按压和键盘焦点统一显示 12dp 圆角状态面。 -->
+    <style name="AppTextActionButton" parent="android:style/Widget.Material.Button.Borderless">
+        <item name="android:background">@drawable/bg_toolbar_action_state</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="NetworkRequestFilterButton" parent="AppTextActionButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:minWidth">72dp</item>
+        <item name="android:background">@drawable/bg_network_request_filter_button</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- 专用复合控件自行排版图标和文字，样式只定义外部点击面。 -->
+    <style name="AutomationMenuActionButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">@drawable/bg_settings_secondary_button</item>
+        <item name="android:paddingHorizontal">12dp</item>
+    </style>
+
+    <style name="SettingsCategoryTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 设置分区内的分组标题：位于卡片上方，说明下面这一组设置的主题。API 28+ 在 values-v28 中额外标记为无障碍标题。 -->
+    <style name="SettingsGroupHeader" parent="SettingsGroupHeaderBase" />
+
+    <style name="SettingsGroupHeaderBase">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 一组设置的白色卡片；卡片内各条目自带内边距，条目之间用 SettingsCardDivider 分隔。 -->
+    <style name="SettingsCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_settings_group</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!--
+      卡片内的单个设置条目：四边 16dp 内边距。分别声明四边而不用 android:padding，
+      因为 android:padding 会覆盖布局里的单边调整（如首页卡片抵消单选按钮自带空白的 paddingTop）。
+    -->
+    <style name="SettingsCardItem">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+    </style>
+
+    <!-- 卡片内条目之间的缩进分割线，两端与条目文字对齐。 -->
+    <style name="SettingsCardDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginHorizontal">16dp</item>
+        <item name="android:background">@color/divider</item>
+    </style>
+
+    <!-- 跳转条目：整行可点、文字左对齐、右侧箭头，与“保存/导出”等操作按钮区分。 -->
+    <style name="SettingsNavigationRow" parent="AppFlatButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:background">@drawable/bg_toolbar_action_state</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:drawableEnd">@drawable/ic_chevron_right</item>
+        <item name="android:drawableTint">@color/text_secondary</item>
+    </style>
+
+    <style name="SettingsItemTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SettingsItemDescription">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- 网络请求详情中的参数/Header 文本块：等宽、可选择复制，空内容由代码填入占位文案。 -->
+    <!-- 请求详情的分区卡片：与设置分组同样的白色表面、描边与圆角。 -->
+    <style name="NetworkRequestDetailCard">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_settings_group</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">14dp</item>
+    </style>
+
+    <style name="NetworkRequestDetailBlock">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textIsSelectable">true</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="SettingsPrimaryButton" parent="AppFlatButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">@drawable/bg_settings_primary_button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">?attr/appPrimaryColor</item>
+    </style>
+
+    <style name="SettingsSecondaryButton" parent="AppFlatButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">@drawable/bg_settings_secondary_button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">?attr/appPrimaryColor</item>
+    </style>
+
+    <style name="SettingsDangerButton" parent="AppFlatButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">@drawable/bg_settings_danger_button</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">?android:attr/colorError</item>
+    </style>
+
+    <style name="TranslationModelRoleBadge">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_translation_model_role</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textColor">?attr/appPrimaryColor</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

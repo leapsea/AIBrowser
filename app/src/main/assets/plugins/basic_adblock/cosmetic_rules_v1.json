@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "rules": [
+    {
+      "id": "nodeloc-promotion-mobile-ads",
+      "topFrameHostSuffix": "nodeloc.com",
+      "selector": ".promotion-mobile-ads"
+    },
+    {
+      "id": "nodeloc-promotion-nested-ad",
+      "topFrameHostSuffix": "nodeloc.com",
+      "selector": ".promotion-nested-ad"
+    },
+    {
+      "id": "nodeloc-promotion-feed",
+      "topFrameHostSuffix": "nodeloc.com",
+      "selector": ".promotion-feed-item"
+    }
+  ]
+}

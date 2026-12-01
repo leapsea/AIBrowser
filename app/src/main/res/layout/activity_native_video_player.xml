@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  内置播放器：画面铺满，Media3 自带进度与播放控件在底部；顶部宿主栏与控件同步显隐，
+  提供返回、标题、倍速（档位超过 2x）与小窗播放。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/native_video_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/native_video_player_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:show_buffering="when_playing"
+        app:show_subtitle_button="false" />
+
+    <LinearLayout
+        android:id="@+id/native_video_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_native_video_top_scrim"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="8dp">
+
+        <ImageButton
+            android:id="@+id/native_video_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_native_video_action"
+            android:contentDescription="@string/native_video_close"
+            android:padding="12dp"
+            android:src="@drawable/ic_back"
+            android:tint="@android:color/white" />
+
+        <TextView
+            android:id="@+id/native_video_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@android:color/white"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/native_video_speed"
+            style="@style/NativeVideoTopAction"
+            android:background="@drawable/bg_native_video_action"
+            android:contentDescription="@string/video_speed_title" />
+
+        <ImageButton
+            android:id="@+id/native_video_pip"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="@drawable/bg_native_video_action"
+            android:contentDescription="@string/web_video_pip"
+            android:padding="12dp"
+            android:src="@drawable/ic_picture_in_picture"
+            android:tint="@android:color/white" />
+    </LinearLayout>
+</FrameLayout>

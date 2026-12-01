@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 诊断：单组“诊断日志”，与其他分区使用相同的分组标题与卡片样式。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settings_section_diagnostics"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <TextView
+        style="@style/SettingsGroupHeader"
+        android:layout_marginTop="0dp"
+        android:text="@string/diagnostic_logs_title" />
+
+    <LinearLayout style="@style/SettingsCard">
+
+        <LinearLayout style="@style/SettingsCardItem">
+
+            <TextView
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="0dp"
+                android:text="@string/diagnostic_logs_description" />
+
+            <Button
+                android:id="@+id/export_diagnostic_logs_button"
+                style="@style/SettingsSecondaryButton"
+                android:layout_marginTop="12dp"
+                android:text="@string/diagnostic_logs_export" />
+
+            <com.leapsea.aibrowser.ui.settings.SettingsStatusTextView
+                android:id="@+id/diagnostic_logs_status"
+                style="@style/SettingsItemDescription"
+                android:layout_marginTop="4dp"
+                android:textIsSelectable="true" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

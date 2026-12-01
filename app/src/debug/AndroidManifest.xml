@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- debug-only 宿主与浏览器 UI 同进程，供 instrumentation 安全读取 WebView 几何。 -->
+        <activity
+            android:name=".ui.HomePageLayoutTestHostActivity"
+            android:exported="false"
+            android:process=":web"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+    </application>
+</manifest>

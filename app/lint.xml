@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- 项目刻意使用平台 View 和 android:tint，不为单一属性引入 AppCompat 视图栈。 -->
+    <issue id="UseAppTint" severity="ignore" />
+</lint>

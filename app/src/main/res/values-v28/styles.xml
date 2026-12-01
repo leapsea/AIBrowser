@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- API 28+ 把设置分组标题标记为无障碍标题，读屏用户可按标题在分组间跳转。 -->
+    <style name="SettingsGroupHeader" parent="SettingsGroupHeaderBase">
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+</resources>

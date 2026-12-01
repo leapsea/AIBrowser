@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- 网页请求采集设备时才通过 Activity Result API 动态申请，不在启动阶段预授权。 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <!-- 视频熄屏 / 后台播放：仅在用户开启该设置且视频正在播放时转为前台媒体服务。 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- APK 打开前仍由系统要求用户对“此来源”单独授权。 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- 浏览器仍可安装在无采集硬件的设备上；网页请求时再按实际能力处理。 -->
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <application
+        android:name=".AIBrowserApplication"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AIBrowser"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".ui.settings.SettingsActivity"
+            android:exported="false"
+            android:process=":web" />
+
+        <!-- 设置分类页：翻译分类可被下载通知以 REORDER_TO_FRONT 重新带到前台，由 onNewIntent 刷新。 -->
+        <activity
+            android:name=".ui.settings.SettingsSectionActivity"
+            android:exported="false"
+            android:process=":web" />
+
+        <activity
+            android:name=".ui.search.SearchEngineManagementActivity"
+            android:exported="false"
+            android:process=":web" />
+
+        <activity
+            android:name=".ui.bookmarks.BookmarkManagementActivity"
+            android:exported="false"
+            android:process=":web" />
+
+        <activity
+            android:name=".ui.downloads.DownloadManagementActivity"
+            android:exported="false"
+            android:process=":web" />
+
+        <activity
+            android:name=".ui.networkrequests.NetworkRequestActivity"
+            android:exported="false"
+            android:process=":web" />
+
+        <activity
+            android:name=".ui.networkrequests.NetworkFilterRuleManagementActivity"
+            android:exported="false"
+            android:process=":web" />
+
+        <!-- 嗅探结果只存在 :web 进程内存中，必须与浏览页同进程。 -->
+        <activity
+            android:name=".ui.resourcesniff.ResourceSniffActivity"
+            android:exported="false"
+            android:process=":web" />
+
+        <activity
+            android:name=".ui.adblock.AdBlockSubscriptionActivity"
+            android:exported="false"
+            android:process=":web" />
+
+        <activity
+            android:name=".ui.networkrequests.NetworkRequestDetailActivity"
+            android:exported="false"
+            android:process=":web" />
+
+        <activity
+            android:name=".ui.browser.BrowserActivity"
+            android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:process=":web"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Register as an HTTP(S) browser target without claiming ownership of any domain. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+            </intent-filter>
+        </activity>
+
+        <!-- 扫码页与结果页独立在 :scan 进程，ML Kit 条码模型只在这里加载，退出后随进程回收，不占用浏览器进程内存。 -->
+        <activity
+            android:name=".ui.scan.ScanActivity"
+            android:exported="false"
+            android:process=":scan" />
+
+        <activity
+            android:name=".ui.scan.ScanResultActivity"
+            android:exported="false"
+            android:process=":scan" />
+
+        <!-- 内置播放器与浏览页同进程、同任务：启动参数（含 Cookie 读取方式）只在进程内交接；返回即回到网页，进入小窗时系统将其移出为独立小窗。 -->
+        <activity
+            android:name=".ui.video.NativeVideoPlayerActivity"
+            android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:process=":web"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:theme="@style/Theme.AIBrowser.Video" />
+
+        <!-- 网页视频独立小窗：独立任务承载 WebView 交出的全屏视图，浏览器窗口保持可用。 -->
+        <activity
+            android:name=".ui.video.WebVideoPipActivity"
+            android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:process=":web"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:taskAffinity="${applicationId}.webvideopip"
+            android:theme="@style/Theme.AIBrowser.Video" />
+
+        <service
+            android:name=".ui.video.VideoPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback"
+            android:process=":web">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".ui.miniwindow.AutomationMiniWindowActivity"
+            android:configChanges="keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:process=":web"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.diagnostics.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/diagnostics_file_paths" />
+        </provider>
+
+        <!-- 翻译进程启动时由 provider 初始化 ML Kit；扫码进程在打开扫码页时自行初始化。 -->
+        <provider
+            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+            android:authorities="${applicationId}.mlkitinitprovider"
+            android:exported="false"
+            android:initOrder="99"
+            android:process=":translation" />
+
+        <service
+            android:name=".service.TranslationProcessService"
+            android:exported="false"
+            android:process=":translation" />
+
+        <!--
+          下载数据库与 WorkManager 只由默认进程访问；:web 进程通过同 UID、非导出的
+          Provider 使用稳定的最小合同，避免跨进程直接持有 SQLite 对象。
+        -->
+        <provider
+            android:name=".provider.DownloadTaskProvider"
+            android:authorities="${applicationId}.download-tasks"
+            android:exported="false"
+            android:grantUriPermissions="false" />
+
+        <!-- 系统下载点击由下载管理器转发；签名权限限制发送方，普通应用不能唤起设置页。 -->
+        <receiver
+            android:name=".ui.translation.TranslationDownloadNotificationReceiver"
+            android:exported="true"
+            android:permission="android.permission.SEND_DOWNLOAD_COMPLETED_INTENTS"
+            android:process=":web">
+            <intent-filter>
+                <action android:name="android.intent.action.DOWNLOAD_NOTIFICATION_CLICKED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".ui.widget.AutomationStatusWidgetProvider"
+            android:exported="false"
+            android:label="@string/automation_widget_name"
+            android:process=":web">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/automation_widget_info" />
+        </receiver>
+
+        <service
+            android:name=".service.AutomationKeepAliveService"
+            android:description="@string/service_description"
+            android:exported="false"
+            android:foregroundServiceType="specialUse"
+            android:process=":web"
+            android:stopWithTask="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User initiated browser rule automation that must continue while the browser is backgrounded" />
+        </service>
+    </application>
+</manifest>

@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "plugins": [
+    "plugins/basic_adblock/manifest.json"
+  ]
+}

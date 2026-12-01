@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="16dp">
+
+    <TextView
+        android:id="@+id/bookmark_folder_picker_path"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="40dp"
+        android:gravity="center_vertical"
+        android:ellipsize="start"
+        android:maxLines="2"
+        android:text="@string/bookmark_folder_picker_loading"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/bookmark_folder_picker_up"
+        style="@style/SettingsSecondaryButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="@string/bookmark_folder_picker_up" />
+
+    <FrameLayout
+        android:id="@+id/bookmark_folder_picker_list_frame"
+        android:layout_width="match_parent"
+        android:layout_height="240dp">
+
+        <ListView
+            android:id="@+id/bookmark_folder_picker_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@color/divider"
+            android:dividerHeight="1dp" />
+
+        <TextView
+            android:id="@+id/bookmark_folder_picker_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/bookmark_folder_picker_empty"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+    </FrameLayout>
+</LinearLayout>
